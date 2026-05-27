@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Conducción — Fuerza Policial Antinarcotráfico</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b2a;
+  --navy2: #1a2e42;
+  --navy3: #243b52;
+  --accent: #e8a020;
+  --accent2: #f0b840;
+  --red: #c0392b;
+  --red2: #e74c3c;
+  --green: #1a6b3c;
+  --green2: #27ae60;
+  --blue: #1a4f7a;
+  --blue2: #2980b9;
+  --text: #1a1a2e;
+  --text2: #4a4a6a;
+  --text3: #7a7a9a;
+  --bg: #f4f2ed;
+  --bg2: #eae8e2;
+  --white: #ffffff;
+  --border: rgba(13,27,42,0.12);
+  --border2: rgba(13,27,42,0.22);
+  --shadow: 0 2px 12px rgba(13,27,42,0.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* SIDEBAR */
+#sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 260px;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+  transition: transform 0.3s;
+}
+
+.sidebar-header {
+  padding: 28px 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.sidebar-logo-mark {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar-logo-mark svg { width: 18px; height: 18px; }
+
+.sidebar-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--white);
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.sidebar-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.sidebar-nav { padding: 12px 0; flex: 1; }
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 20px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover { background: rgba(255,255,255,0.06); }
+
+.nav-item.active {
+  background: rgba(232,160,32,0.12);
+  border-left-color: var(--accent);
+}
+
+.nav-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  flex-shrink: 0;
+}
+
+.nav-item.active .nav-num {
+  background: var(--accent);
+  color: var(--navy);
+}
+
+.nav-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.3;
+}
+
+.nav-item.active .nav-label { color: var(--white); font-weight: 500; }
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-footer p {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.5;
+}
+
+/* MAIN */
+#main {
+  margin-left: 260px;
+  min-height: 100vh;
+}
+
+/* COVER */
+.cover {
+  background: var(--navy);
+  padding: 80px 60px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 400px; height: 100%;
+  background: repeating-linear-gradient(
+    -55deg,
+    rgba(232,160,32,0.04) 0px,
+    rgba(232,160,32,0.04) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+.cover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(232,160,32,0.15);
+  border: 1px solid rgba(232,160,32,0.3);
+  border-radius: 4px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.cover-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 52px;
+  color: var(--white);
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.cover-title span { color: var(--accent); }
+
+.cover-subtitle {
+  font-size: 18px;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+
+.cover-meta {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.cover-meta-item { }
+.cover-meta-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+.cover-meta-val {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500;
+}
+
+/* CONTENT AREA */
+.content-area {
+  padding: 48px 60px;
+  max-width: 900px;
+}
+
+/* SECTION HEADERS */
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: var(--navy);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.section-desc {
+  font-size: 14px;
+  color: var(--text2);
+  margin-bottom: 32px;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* DIVIDER */
+.section-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 48px 0;
+}
+
+/* MODULE BLOCK */
+.mod {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.mod-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: background 0.15s;
+}
+
+.mod-head:hover { background: #faf9f6; }
+.mod.open .mod-head { border-bottom-color: var(--border); }
+
+.mod-icon {
+  width: 38px; height: 38px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.mod-meta { flex: 1; }
+.mod-title { font-weight: 600; font-size: 15px; color: var(--text); }
+.mod-sub { font-size: 12px; color: var(--text3); margin-top: 1px; }
+
+.mod-chevron {
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s;
+  color: var(--text3);
+}
+.mod.open .mod-chevron { transform: rotate(180deg); }
+
+.mod-body { display: none; padding: 20px; }
+.mod.open .mod-body { display: block; }
+
+/* CONTENT ELEMENTS */
+.blk {
+  background: #f7f6f2;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.blk-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 8px;
+}
+
+.blk p, .blk li {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.blk ul { padding-left: 16px; }
+.blk li { padding: 3px 0; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 12px; }
+
+.alert-red {
+  border-left: 3px solid var(--red2);
+  background: #fdf0ee;
+  border-radius: 0 6px 6px 0;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.alert-red p { font-size: 13.5px; color: #7b1a11; line-height: 1.6; }
+
+.alert-amber {
+  border-left: 3px solid #e8a020;
+  background: #fef8ec;
+  border-radius: 0 6px 6px 0;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.alert-amber p { font-size: 13.5px; color: #7a4a05; line-height: 1.6; }
+
+.alert-green {
+  border-left: 3px solid var(--green2);
+  background: #edf7f1;
+  border-radius: 0 6px 6px 0;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.alert-green p { font-size: 13.5px; color: #0f4224; line-height: 1.6; }
+
+.alert-blue {
+  border-left: 3px solid var(--blue2);
+  background: #eef4fb;
+  border-radius: 0 6px 6px 0;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.alert-blue p { font-size: 13.5px; color: #0d2f50; line-height: 1.6; }
+
+.paso {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.paso:last-child { border-bottom: none; }
+.paso-n {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.paso p { font-size: 13.5px; color: var(--text); line-height: 1.55; }
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 20px;
+  margin: 2px 3px 2px 0;
+}
+.bd-navy { background: var(--navy); color: var(--white); }
+.bd-amber { background: #fef3d0; color: #7a4a05; }
+.bd-red { background: #fde8e6; color: #7b1a11; }
+.bd-green { background: #dff2e8; color: #0f4224; }
+.bd-blue { background: #deeef9; color: #0d2f50; }
+.bd-gray { background: #ebebeb; color: #3a3a4a; }
+.bd-teal { background: #d5f0e8; color: #084a36; }
+
+.checklist { list-style: none; }
+.checklist li {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.5;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li::before {
+  content: '✓';
+  color: var(--green2);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* REGLAS DE ORO */
+.regla {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.regla-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--accent);
+  line-height: 1;
+  min-width: 36px;
+  flex-shrink: 0;
+}
+.regla-body {}
+.regla-title { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 4px; }
+.regla-text { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* FASE TABS */
+.fase-tabs {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.fase-tab {
+  flex: 1;
+  padding: 10px 12px;
+  text-align: center;
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  background: var(--bg2);
+  transition: background 0.15s;
+}
+.fase-tab:last-child { border-right: none; }
+.fase-tab:hover { background: var(--bg); }
+.fase-tab.active { background: var(--navy); }
+.fase-tab-num { font-size: 10px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; }
+.fase-tab.active .fase-tab-num { color: rgba(255,255,255,0.5); }
+.fase-tab-name { font-size: 13px; font-weight: 600; color: var(--text); margin-top: 2px; }
+.fase-tab.active .fase-tab-name { color: var(--white); }
+
+.fase-panel { display: none; }
+.fase-panel.active { display: block; }
+
+/* TABLA SIMPLE */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.tabla th {
+  text-align: left;
+  padding: 9px 12px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+.tabla th:first-child { border-radius: 6px 0 0 0; }
+.tabla th:last-child { border-radius: 0 6px 0 0; }
+.tabla td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.tabla tr:last-child td { border-bottom: none; }
+.tabla tr:nth-child(even) td { background: #f9f8f5; }
+
+/* PISTA SVG */
+.pista-wrap {
+  background: #f0efe9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+/* STAT CARDS */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--navy);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--accent);
+}
+.stat-lbl { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 3px; line-height: 1.3; }
+
+/* EVAL PLANILLA */
+.eval-item {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.eval-item:last-child { border-bottom: none; }
+.eval-item-row { display: flex; gap: 12px; align-items: flex-start; }
+.eval-cb {
+  width: 22px; height: 22px;
+  border-radius: 4px;
+  border: 2px solid var(--border2);
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  margin-top: 2px;
+}
+.eval-cb.on { background: var(--green2); border-color: var(--green2); }
+.eval-cb.on::after { content: '✓'; color: white; font-size: 13px; font-weight: 700; }
+.eval-label { font-size: 13.5px; color: var(--text); line-height: 1.5; flex: 1; min-width: 0; }
+.eval-obs {
+  font-size: 12px;
+  font-family: 'Barlow', sans-serif;
+  color: var(--text);
+  background: #f7f6f2;
+  border: 1px solid var(--border2);
+  border-radius: 5px;
+  padding: 5px 8px;
+  width: 100%;
+  resize: vertical;
+  height: 38px;
+  line-height: 1.4;
+  transition: border-color 0.15s, height 0.15s;
+}
+.eval-obs:focus { outline: none; border-color: var(--navy); background: var(--white); height: 72px; }
+.eval-obs::placeholder { color: var(--text3); font-style: italic; }
+
+.score-bar-wrap {
+  background: #f0efe9;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  display: flex; align-items: center; gap: 16px;
+}
+.score-nums { flex-shrink: 0; }
+.score-main { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 36px; color: var(--navy); line-height: 1; }
+.score-of { font-size: 13px; color: var(--text3); }
+.score-track { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.score-fill { height: 100%; border-radius: 4px; transition: width 0.4s, background 0.4s; }
+.score-verdict { font-size: 13px; font-weight: 600; min-width: 80px; text-align: right; }
+
+/* CALCULADORA */
+.calc-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+}
+.calc-label { font-size: 13px; color: var(--text2); width: 130px; flex-shrink: 0; }
+.calc-row input[type=range] { flex: 1; accent-color: var(--navy); }
+.calc-row select { flex: 1; font-size: 13px; padding: 6px 10px; border: 1px solid var(--border2); border-radius: 5px; background: var(--white); color: var(--text); }
+.calc-val { font-size: 13px; font-weight: 600; color: var(--navy); min-width: 90px; text-align: right; }
+.dist-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 14px; }
+.dist-card { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 12px; text-align: center; }
+.dist-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; margin-bottom: 2px; }
+.dist-lbl { font-size: 11px; color: var(--text3); }
+
+/* NAVIGATION BUTTONS */
+.nav-btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); }
+.btn-nav {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--border2);
+  background: var(--white);
+  color: var(--text);
+  transition: all 0.15s;
+  text-decoration: none;
+}
+.btn-nav:hover { background: var(--bg2); }
+.btn-nav.primary { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.btn-nav.primary:hover { background: var(--navy2); }
+
+/* PRINT BUTTON */
+.print-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  background: rgba(232,160,32,0.12);
+  border: 1.5px solid rgba(232,160,32,0.35);
+  color: #7a4a05;
+  transition: all 0.15s;
+}
+.print-btn:hover { background: rgba(232,160,32,0.2); }
+
+/* PROGRESS DOTS */
+.progress-dots {
+  display: flex; align-items: center; gap: 6px;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  flex-wrap: wrap;
+}
+.pdot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.pdot.active { background: var(--accent); width: 18px; border-radius: 3px; }
+
+/* SECTIONS (pages) */
+.section { display: none; }
+.section.active { display: block; }
+
+/* KAMM DIAGRAM */
+.kamm-visual {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 20px;
+  background: #f7f6f2;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.kamm-circle-wrap { position: relative; width: 180px; height: 180px; margin-bottom: 12px; }
+.kamm-circle-wrap svg { width: 100%; height: 100%; }
+
+/* MOBILE TOGGLE */
+.sidebar-toggle { display: none; }
+
+@media print {
+  #sidebar { display: none !important; }
+  #main { margin-left: 0 !important; }
+  .section { display: none !important; }
+  #s11 { display: block !important; }
+  #s11 .cover { display: block !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .nav-btns, .print-btn, #printBtn { display: none !important; }
+  .eval-obs {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 60px !important;
+    overflow: visible !important;
+    resize: none !important;
+    border: 1px solid #ccc !important;
+    background: #fff !important;
+    font-size: 12px !important;
+    padding: 6px 8px !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+  .eval-item {
+    flex-direction: column !important;
+    gap: 6px !important;
+    padding: 10px 0 !important;
+  }
+  .eval-item > div:first-child,
+  .eval-item > .eval-label {
+    display: inline-flex !important;
+  }
+  .eval-item-row {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  .score-bar-wrap { display: flex !important; }
+  .score-track { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  #sidebar { transform: translateX(-260px); }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  .cover { padding: 40px 24px 32px; }
+  .cover-title { font-size: 36px; }
+  .content-area { padding: 32px 20px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2,1fr); }
+  .stat-row { grid-template-columns: repeat(2,1fr); }
+  .sidebar-toggle { display: flex; align-items: center; justify-content: center; position: fixed; bottom: 20px; right: 20px; width: 48px; height: 48px; background: var(--navy); border-radius: 50%; z-index: 200; cursor: pointer; border: none; color: white; font-size: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/>
+        </svg>
+      </div>
+      <div class="sidebar-title">Manual de Conducción</div>
+    </div>
+    <div class="sidebar-sub">Fuerza Policial Antinarcotráfico</div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Introducción</div>
+    <div class="nav-item active" onclick="goTo(0)">
+      <div class="nav-num">—</div>
+      <div class="nav-label">Portada y marco conceptual</div>
+    </div>
+
+    <div class="nav-section-label">Módulo I — Fundamentos</div>
+    <div class="nav-item" onclick="goTo(1)">
+      <div class="nav-num">1</div>
+      <div class="nav-label">Controles previos a la marcha</div>
+    </div>
+    <div class="nav-item" onclick="goTo(2)">
+      <div class="nav-num">2</div>
+      <div class="nav-label">Posición de conducción</div>
+    </div>
+    <div class="nav-item" onclick="goTo(3)">
+      <div class="nav-num">3</div>
+      <div class="nav-label">Física y dinámica vehicular</div>
+    </div>
+    <div class="nav-item" onclick="goTo(4)">
+      <div class="nav-num">4</div>
+      <div class="nav-label">Círculo de Kamm</div>
+    </div>
+    <div class="nav-item" onclick="goTo(5)">
+      <div class="nav-num">5</div>
+      <div class="nav-label">Tipos de tracción</div>
+    </div>
+    <div class="nav-item" onclick="goTo(6)">
+      <div class="nav-num">6</div>
+      <div class="nav-label">Subviraje y sobreviraje</div>
+    </div>
+
+    <div class="nav-section-label">Módulo II — Frenado</div>
+    <div class="nav-item" onclick="goTo(7)">
+      <div class="nav-num">7</div>
+      <div class="nav-label">Técnicas de frenado</div>
+    </div>
+    <div class="nav-item" onclick="goTo(8)">
+      <div class="nav-num">8</div>
+      <div class="nav-label">Errores frecuentes</div>
+    </div>
+
+    <div class="nav-section-label">Módulo III — Pista</div>
+    <div class="nav-item" onclick="goTo(9)">
+      <div class="nav-num">9</div>
+      <div class="nav-label">Ejercicio de frenado en pista</div>
+    </div>
+    <div class="nav-item" onclick="goTo(10)">
+      <div class="nav-num">★</div>
+      <div class="nav-label">Reglas de oro</div>
+    </div>
+    <div class="nav-item" onclick="goTo(11)">
+      <div class="nav-num">✓</div>
+      <div class="nav-label">Planilla de evaluación</div>
+    </div>
+  </div>
+
+  <div class="progress-dots" id="progressDots"></div>
+
+  <div class="sidebar-footer">
+    <p>Curso de conducción táctica · Contenido teórico y práctico</p>
+  </div>
+</nav>
+
+<!-- MOBILE TOGGLE -->
+<button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Menú">☰</button>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- SECTION 0: PORTADA -->
+  <div class="section active" id="s0">
+    <div class="cover">
+      <div class="cover-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Fuerza Policial Antinarcotráfico
+      </div>
+      <div class="cover-title">Manual de<br><span>Conducción</span></div>
+      <div class="cover-subtitle">Contenido teórico y práctico — Nivel básico</div>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">Módulos</div>
+          <div class="cover-meta-val">11 unidades</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">Duración estimada</div>
+          <div class="cover-meta-val">Permanente (teoría + pista)</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">Nivel</div>
+          <div class="cover-meta-val">Básico — obligatorio</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">Modalidad</div>
+          <div class="cover-meta-val">Teórico-práctica</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-area">
+      <div class="section-eyebrow">Marco conceptual</div>
+      <div class="section-title">Dos fases, una sola estrategia</div>
+      <div class="section-desc">La conducción segura combina conocimiento técnico, habilidades físicas y decisiones tácticas. Este manual cubre los tres pilares.</div>
+
+      <div class="grid-2">
+        <div style="background:var(--navy);border-radius:8px;padding:20px;">
+          <div style="font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">Teoría</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--white);margin-bottom:8px;">Fundamentos físicos y técnicos</div>
+          <p style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;">Dinámica vehicular, adherencia, tipos de tracción, comportamiento en curva y técnicas de frenado. Sin teoría, la práctica es repetición de errores.</p>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:20px;">
+          <div style="font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">Práctica</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--navy);margin-bottom:8px;">Ejercicios en pista progresivos</div>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6;">Frenado de emergencia, técnica de bombeo y maniobra evasiva combinada. Tres fases de menor a mayor exigencia con criterios de aprobación definidos.</p>
+        </div>
+      </div>
+
+      <div class="alert-amber" style="margin-top:8px;">
+        <p><strong>Principio rector:</strong> La habilidad de conducción en situaciones de emergencia no se puede improvisar. Solo la práctica repetida convierte el conocimiento en respuesta motora automática. La teoría sin pista es incompleta; la pista sin teoría es peligrosa.</p>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav primary" onclick="goTo(1)">Comenzar →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: CONTROLES PREVIOS -->
+  <div class="section" id="s1">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Módulo 1</div>
+      <div class="cover-title">Controles <span>previos</span><br>a la marcha</div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Antes de encender</div>
+      <div class="section-title">Inspección sistemática del vehículo</div>
+      <div class="section-desc">El control previo no es un trámite: es la primera decisión táctica. Un vehículo con falla en frenos, neumáticos o luces es un riesgo operativo antes de salir al patrullaje.</div>
+
+      <div class="mod open" id="m1a">
+        <div class="mod-head" onclick="toggleMod('m1a')">
+          <div class="mod-icon" style="background:#deeef9;color:#0d2f50;">E</div>
+          <div class="mod-meta">
+            <div class="mod-title">Inspección exterior</div>
+            <div class="mod-sub">Rodeo completo al vehículo antes de abordar</div>
+          </div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <ul class="checklist">
+            <li>Neumáticos: presión visual, desgaste uniforme, ausencia de objetos incrustados o deformaciones laterales</li>
+            <li>Luces: funcionamiento de cortas, largas, posición, stop y guiños delanteros y traseros</li>
+            <li>Espejos exteriores: posición correcta y limpieza del vidrio</li>
+            <li>Carrocería: daños visibles, pérdidas de fluidos bajo el vehículo (aceite, refrigerante, líquido de frenos)</li>
+            <li>Antena de radio y equipamiento exterior: sin daños ni elementos sueltos</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mod" id="m1b">
+        <div class="mod-head" onclick="toggleMod('m1b')">
+          <div class="mod-icon" style="background:#fef3d0;color:#7a4a05;">M</div>
+          <div class="mod-meta">
+            <div class="mod-title">Verificación bajo el capó</div>
+            <div class="mod-sub">Con motor frío — antes de arrancar</div>
+          </div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <ul class="checklist">
+            <li>Nivel de aceite motor: entre las marcas MIN y MAX de la varilla</li>
+            <li>Nivel de líquido refrigerante: nunca abrir el tapón con motor caliente</li>
+            <li>Nivel de líquido de frenos: caída sostenida puede indicar pérdida en el circuito</li>
+            <li>Nivel de agua de limpiaparabrisas</li>
+            <li>Correa de distribución y accesorios: sin grietas, tensión correcta, sin deshilachado</li>
+          </ul>
+          <div class="alert-red" style="margin-top:10px;">
+            <p><strong>Nivel de frenos bajo:</strong> Si el líquido de frenos bajó notablemente desde la última verificación, el vehículo no debe salir a operaciones. Reportar al taller de forma inmediata.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="m1c">
+        <div class="mod-head" onclick="toggleMod('m1c')">
+          <div class="mod-icon" style="background:#dff2e8;color:#0f4224;">C</div>
+          <div class="mod-meta">
+            <div class="mod-title">Verificación en cabina — antes de arrancar</div>
+            <div class="mod-sub">Posición, seguridad y documentación</div>
+          </div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <ul class="checklist">
+            <li>Ajuste del asiento (ver Módulo 2 — posición de conducción)</li>
+            <li>Regulación de espejos: retrovisor central y laterales desde el asiento ajustado</li>
+            <li>Cinturón de seguridad abrochado antes de encender el motor</li>
+            <li>Palanca de cambios en Neutro (manual) o P (automático); freno de mano aplicado</li>
+            <li>Verificar testigos del tablero: deben apagarse tras el arranque. Si persisten, identificar cuál antes de moverse</li>
+            <li>Documentación a bordo: licencia habilitante, cédula del vehículo, seguro vigente</li>
+            <li>Equipamiento operativo asegurado: armamento, radio, material en guantera o baúl correctamente estibado</li>
+          </ul>
+          <div class="alert-amber">
+            <p><strong>Material suelto en la cabina:</strong> En una frenada brusca a 80 km/h, un objeto de 1 kg impacta con la fuerza de 30 kg. El equipamiento debe estar siempre asegurado.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(0)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(2)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: POSICIÓN -->
+  <div class="section" id="s2">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Módulo 2</div>
+      <div class="cover-title">Posición de <span>conducción</span><br>y línea de visión</div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Ergonomía y control</div>
+      <div class="section-title">La base de toda maniobra</div>
+      <div class="section-desc">Una posición incorrecta no solo genera fatiga: reduce el tiempo de respuesta, limita el rango de movimiento del volante y empeora el control en emergencias.</div>
+
+      <div class="mod open" id="m2a">
+        <div class="mod-head" onclick="toggleMod('m2a')">
+          <div class="mod-icon" style="background:#deeef9;color:#0d2f50;">A</div>
+          <div class="mod-meta"><div class="mod-title">Posición del asiento</div><div class="mod-sub">Distancia, inclinación y altura</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="grid-3">
+            <div class="blk">
+              <div class="blk-title">Distancia</div>
+              <p>Con la espalda apoyada, el conductor debe poder presionar el embrague a fondo con la pierna ligeramente flexionada (15–20°). Ni extendida ni doblada en exceso.</p>
+            </div>
+            <div class="blk">
+              <div class="blk-title">Respaldo</div>
+              <p>Inclinación de 100–110°. Nunca reclinado: reduce el control del volante y la percepción del movimiento del vehículo.</p>
+            </div>
+            <div class="blk">
+              <div class="blk-title">Altura</div>
+              <p>Ver el capó y tener al menos 5 cm de espacio entre la cabeza y el techo. Mínimo 5 cm de distancia al airbag del volante.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod open" id="m2b">
+        <div class="mod-head" onclick="toggleMod('m2b')">
+          <div class="mod-icon" style="background:#fef3d0;color:#7a4a05;">V</div>
+          <div class="mod-meta"><div class="mod-title">Posición de manos en el volante</div><div class="mod-sub">9 y 15 como posición de referencia</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="grid-2">
+            <div class="blk" style="border:2px solid var(--green2);">
+              <div class="blk-title" style="color:var(--green);">✓ Técnica recomendada — 9 y 15</div>
+              <p>Manos en posición de las 9 y cuarto del reloj. Brazos ligeramente flexionados, hombros apoyados en el respaldo. Máximo control, mínima fatiga, sin interferencia con el airbag.</p>
+            </div>
+            <div class="blk">
+              <div class="blk-title">Alternativa — 10 y 10</div>
+              <p>Válida pero genera más fatiga en trayectos largos y puede interferir con el airbag en vehículos modernos. Aceptable en instrucción inicial.</p>
+            </div>
+          </div>
+          <div class="alert-red">
+            <p><strong>A evitar siempre:</strong> Conducir con una mano, apoyar el brazo en la ventanilla, o sostener el volante por el interior del aro. En una emergencia, se pierde el control total en menos de 0,3 segundos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod open" id="m2c">
+        <div class="mod-head" onclick="toggleMod('m2c')">
+          <div class="mod-icon" style="background:#dff2e8;color:#0f4224;">L</div>
+          <div class="mod-meta"><div class="mod-title">Línea de visión</div><div class="mod-sub">Hacia dónde mirar y por qué importa</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <div class="blk-title">Punto de fuga visual</div>
+            <p>La mirada debe proyectarse hacia el horizonte de la vía, no al frente inmediato del vehículo. Regla: cuanto más rápido se circula, más lejos debe mirar el conductor. A 60 km/h, mirar a 50–80 metros de distancia.</p>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Escáner visual continuo</div>
+            <p>Los ojos deben moverse constantemente: retrovisor central cada 5–8 segundos, espejos laterales según situación, revisión de puntos ciegos antes de cualquier maniobra lateral.</p>
+          </div>
+          <div class="alert-amber">
+            <p><strong>Efecto de atracción visual:</strong> Fijar la vista en un objeto (un accidente, un peatón, un obstáculo) provoca que el conductor se dirija inconscientemente hacia él. En entrenamiento táctico: siempre mirar el espacio libre, nunca el peligro.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(1)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(3)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: FÍSICA -->
+  <div class="section" id="s3">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Módulo 3</div>
+      <div class="cover-title">Física y <span>dinámica</span><br>del vehículo</div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Física aplicada</div>
+      <div class="section-title">Por qué el vehículo hace lo que hace</div>
+      <div class="section-desc">Conocer las fuerzas que actúan sobre el vehículo es la diferencia entre reaccionar instintivamente bien o instintivamente mal.</div>
+
+      <div class="grid-2">
+        <div class="blk">
+          <div class="blk-title">Inercia</div>
+          <p>El vehículo tiende a mantener su estado de movimiento. Al frenar, la carga migra al eje delantero. Al acelerar, al trasero. Al curvar, hacia el exterior. Toda maniobra trabaja contra esta fuerza.</p>
+        </div>
+        <div class="blk">
+          <div class="blk-title">Fuerza centrífuga en curva</div>
+          <p>Empuja el vehículo hacia afuera del radio. Crece con el cuadrado de la velocidad: duplicar la velocidad cuadruplica la fuerza centrífuga. Es la causa principal de los accidentes en curva.</p>
+        </div>
+        <div class="blk">
+          <div class="blk-title">Adherencia — el recurso limitado</div>
+          <p>La fricción neumático-pavimento es el único recurso para frenar, acelerar o girar. Una vez superado su límite, se pierde el control. Lluvia, tierra y desgaste reducen dramáticamente este límite.</p>
+        </div>
+        <div class="blk">
+          <div class="blk-title">Distancia de frenado y velocidad</div>
+          <p>La distancia de frenado crece con el cuadrado de la velocidad. A 80 km/h se frena en 4 veces más distancia que a 40 km/h. La velocidad es el multiplicador de todas las consecuencias.</p>
+        </div>
+      </div>
+
+      <div class="mod open" id="m3cg">
+        <div class="mod-head" onclick="toggleMod('m3cg')">
+          <div class="mod-icon" style="background:#fde8e6;color:#7b1a11;">CG</div>
+          <div class="mod-meta"><div class="mod-title">Centro de gravedad del vehículo</div><div class="mod-sub">Por qué importa en operaciones</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <p>El centro de gravedad (CG) es el punto virtual donde se concentra la masa total del vehículo. Su altura determina la estabilidad en curvas y maniobras bruscas.</p>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="blk">
+              <div class="blk-title">CG alto — mayor riesgo de vuelco</div>
+              <p>Camionetas, SUV y vehículos de carga tienen CG más alto. Son más propensos al vuelco en curvas cerradas o maniobras bruscas. Requieren velocidades de entrada a curva menores.</p>
+            </div>
+            <div class="blk">
+              <div class="blk-title">Carga y equipamiento</div>
+              <p>El equipamiento adicional (armamento, kits, personal en el techo) eleva el CG y reduce la estabilidad. En vehículos tácticos con equipamiento pesado, ajustar la velocidad en curva.</p>
+            </div>
+          </div>
+          <div class="alert-amber">
+            <p><strong>Regla práctica:</strong> Al cargar un vehículo, colocar los elementos más pesados lo más bajos y centrados posible. El CG bajo mejora la estabilidad en toda maniobra.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(2)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(4)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: KAMM -->
+  <div class="section" id="s4">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Módulo 4</div>
+      <div class="cover-title">Círculo de <span>Kamm</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Límite de adherencia</div>
+      <div class="section-title">El presupuesto que no puede excederse</div>
+      <div class="section-desc">Cada neumático dispone de una cantidad máxima de adherencia. Esa capacidad se puede distribuir entre frenar, acelerar y girar — pero la suma nunca puede superar el total disponible.</div>
+
+      <div class="kamm-visual">
+        <svg viewBox="0 0 220 220" width="220" height="220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="110" r="90" fill="none" stroke="#ddd" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="110" cy="110" r="90" fill="rgba(13,27,42,0.04)" stroke="#0d1b2a" stroke-width="2"/>
+          <line x1="110" y1="20" x2="110" y2="200" stroke="#ddd" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="20" y1="110" x2="200" y2="110" stroke="#ddd" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="110" y="16" text-anchor="middle" font-size="10" fill="#0d1b2a" font-family="Barlow,sans-serif" font-weight="600">FRENAR</text>
+          <text x="110" y="216" text-anchor="middle" font-size="10" fill="#0d1b2a" font-family="Barlow,sans-serif" font-weight="600">ACELERAR</text>
+          <text x="14" y="113" text-anchor="middle" font-size="10" fill="#0d1b2a" font-family="Barlow,sans-serif" font-weight="600">GIRAR</text>
+          <text x="206" y="113" text-anchor="middle" font-size="10" fill="#0d1b2a" font-family="Barlow,sans-serif" font-weight="600">GIRAR</text>
+          <ellipse cx="110" cy="65" rx="28" ry="44" fill="rgba(192,57,43,0.18)" stroke="#c0392b" stroke-width="1.5"/>
+          <text x="110" y="62" text-anchor="middle" font-size="9" fill="#7b1a11" font-family="Barlow,sans-serif" font-weight="600">Solo frenar</text>
+          <text x="110" y="73" text-anchor="middle" font-size="9" fill="#7b1a11" font-family="Barlow,sans-serif">100%</text>
+          <ellipse cx="110" cy="110" rx="55" ry="55" fill="rgba(232,160,32,0.18)" stroke="#e8a020" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <text x="110" y="107" text-anchor="middle" font-size="9" fill="#7a4a05" font-family="Barlow,sans-serif" font-weight="600">Frenar+girar</text>
+          <text x="110" y="118" text-anchor="middle" font-size="9" fill="#7a4a05" font-family="Barlow,sans-serif">~70%+70%</text>
+        </svg>
+        <p style="font-size:12px;color:var(--text2);text-align:center;max-width:360px;line-height:1.5;">El círculo representa el 100% de la adherencia disponible. Frenar a fondo en línea recta usa todo el círculo para frenar. En curva, parte se usa para girar — y queda menos para frenar.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="blk" style="border-top:3px solid var(--red2);">
+          <div class="blk-title">En línea recta</div>
+          <p>100% del círculo disponible para frenar. Máxima eficiencia de detención. Por eso se frena ANTES de entrar en curva.</p>
+        </div>
+        <div class="blk" style="border-top:3px solid #e8a020;">
+          <div class="blk-title">Frenar en curva</div>
+          <p>El círculo se reparte: parte va a la dirección, parte al frenado. Se frena peor Y se gira peor. Peligro de pérdida de control.</p>
+        </div>
+        <div class="blk" style="border-top:3px solid var(--green2);">
+          <div class="blk-title">Salida de curva</div>
+          <p>Al enderezar el volante, el círculo vuelve a estar disponible para acelerar. Recién entonces se puede pisar el acelerador.</p>
+        </div>
+      </div>
+
+      <div class="alert-blue">
+        <p><strong>Principio operativo:</strong> Frenar antes de la curva → soltar el freno al iniciar el giro → acelerar solo cuando el volante esté derecho. Esta secuencia aplica el círculo de Kamm de forma óptima en cada fase.</p>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(3)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(5)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: TRACCIÓN -->
+  <div class="section" id="s5">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Módulo 5</div>
+      <div class="cover-title">Tipos de <span>tracción</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Delantera · Trasera · Total</div>
+      <div class="section-title">Cómo tracción define el comportamiento</div>
+      <div class="section-desc">El tipo de tracción determina cómo se comporta el vehículo al acercarse al límite de adherencia. Conocerlo permite anticipar y corregir.</div>
+
+      <table class="tabla">
+        <thead>
+          <tr><th>Tracción</th><th>Descripción</th><th>Comportamiento en límite</th><th>Ejemplo en flota</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge bd-blue">Delantera FWD</span></td>
+            <td>Las ruedas delanteras traccionan y dirigen al mismo tiempo.</td>
+            <td>Tiende al <strong>subviraje</strong>: al excederse, el auto no gira y se va de frente.</td>
+            <td>Sedanes compactos, patrulleros utilitarios</td>
+          </tr>
+          <tr>
+            <td><span class="badge bd-amber">Trasera RWD</span></td>
+            <td>Las ruedas traseras traccionan. Las delanteras solo dirigen.</td>
+            <td>Tiende al <strong>sobreviraje</strong>: cola se escapa en aceleración brusca en curva.</td>
+            <td>Vehículos policiales clásicos, pickup</td>
+          </tr>
+          <tr>
+            <td><span class="badge bd-green">Total 4WD/AWD</span></td>
+            <td>Torque distribuido entre las cuatro ruedas.</td>
+            <td>Mayor estabilidad general, pero no elimina los límites físicos del neumático.</td>
+            <td>4x4 tácticos, vehículos de montaña</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="alert-red">
+        <p><strong>Error frecuente con tracción 4x4:</strong> La tracción total mejora el arranque y el avance en terreno, pero NO acorta la distancia de frenado. Los vehículos 4x4 pesan más y pueden frenar igual o peor que un sedán en pavimento seco. La confianza excesiva en el 4x4 es causa directa de accidentes.</p>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(4)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(6)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: SUB Y SOBREVIRAJE -->
+  <div class="section" id="s6">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Módulo 6</div>
+      <div class="cover-title">Subviraje y <span>sobreviraje</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Pérdida de trayectoria</div>
+      <div class="section-title">Detectar, entender y corregir</div>
+      <div class="section-desc">Son los dos modos en que un vehículo puede perder la trayectoria deseada. Cada uno requiere una corrección diferente — y la corrección incorrecta empeora la situación.</div>
+
+      <div class="grid-2">
+        <div style="background:var(--white);border:1px solid var(--border);border-top:4px solid var(--red2);border-radius:8px;padding:18px;">
+          <div style="font-size:11px;font-weight:600;color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Subviraje</div>
+          <p style="font-size:13.5px;color:var(--text);line-height:1.6;margin-bottom:10px;">El vehículo no sigue la trayectoria: sale por el exterior de la curva. Las ruedas delanteras pierden adherencia. Frecuente en tracción delantera a alta velocidad.</p>
+          <div class="blk" style="margin-bottom:8px;">
+            <div class="blk-title">Cómo se siente</div>
+            <p>El volante responde pero el vehículo no gira. La nariz "flota" hacia afuera. Chirriado en ruedas delanteras.</p>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Corrección</div>
+            <p>Soltar el acelerador suavemente. Reducir el ángulo del volante (contra-intuitivo: NO girar más). Esperar que la adherencia se recupere. Nunca frenar a fondo.</p>
+          </div>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--border);border-top:4px solid #7f77dd;border-radius:8px;padding:18px;">
+          <div style="font-size:11px;font-weight:600;color:#534ab7;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Sobreviraje</div>
+          <p style="font-size:13.5px;color:var(--text);line-height:1.6;margin-bottom:10px;">El vehículo gira más de lo deseado: la cola se desplaza hacia el exterior (derrape). Frecuente en tracción trasera con aceleración brusca en curva.</p>
+          <div class="blk" style="margin-bottom:8px;">
+            <div class="blk-title">Cómo se siente</div>
+            <p>El vehículo "rota" inesperadamente. La cola empieza a adelantarse. El agarre trasero desaparece de repente.</p>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Corrección</div>
+            <p>Girar el volante en la dirección del derrape (hacia donde va la cola). Soltar el acelerador gradualmente. Nunca frenar bruscamente durante la corrección.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert-red" style="margin-top:8px;">
+        <p><strong>Principio común a ambos:</strong> No frenar bruscamente durante el desvío. Aplicar el freno en medio de un subviraje o sobreviraje activo satura el círculo de Kamm y agrava la pérdida de control. La corrección siempre es progresiva.</p>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(5)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(7)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: TÉCNICAS FRENADO -->
+  <div class="section" id="s7">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Módulo 7</div>
+      <div class="cover-title">Técnicas de <span>frenado</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Módulo II — Frenado operativo</div>
+      <div class="section-title">Calculadora y técnicas por situación</div>
+      <div class="section-desc">Cinco técnicas con contexto operativo específico. La calculadora permite visualizar cómo velocidad y condición de pista afectan la distancia real de detención.</div>
+
+      <!-- CALCULADORA -->
+      <div style="background:var(--navy);border-radius:10px;padding:22px;margin-bottom:20px;">
+        <div style="font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;">Calculadora de distancias de frenado</div>
+        <div class="calc-row">
+          <div class="calc-label" style="color:rgba(255,255,255,0.6);">Velocidad (km/h)</div>
+          <input type="range" id="calcVel" min="30" max="140" value="80" step="10" style="accent-color:var(--accent);">
+          <div class="calc-val" id="calcVelOut" style="color:var(--accent);">80 km/h</div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-label" style="color:rgba(255,255,255,0.6);">Tiempo de reacción</div>
+          <input type="range" id="calcReac" min="0.5" max="3" value="1" step="0.5" style="accent-color:var(--accent);">
+          <div class="calc-val" id="calcReacOut" style="color:var(--accent);">1.0 s</div>
+        </div>
+        <div class="calc-row" style="margin-bottom:0;">
+          <div class="calc-label" style="color:rgba(255,255,255,0.6);">Condición de pista</div>
+          <select id="calcPista" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;border-radius:5px;padding:6px 10px;font-size:13px;flex:1;">
+            <option value="1">Seca — buena adherencia</option>
+            <option value="1.5">Mojada</option>
+            <option value="2.5">Tierra / ripio</option>
+            <option value="4">Hielo / barro</option>
+          </select>
+          <div class="calc-val"></div>
+        </div>
+        <div class="dist-grid">
+          <div class="dist-card">
+            <div class="dist-num" id="dReac" style="color:#2980b9;">—</div>
+            <div class="dist-lbl">Distancia de reacción</div>
+          </div>
+          <div class="dist-card">
+            <div class="dist-num" id="dFren" style="color:var(--red2);">—</div>
+            <div class="dist-lbl">Distancia de frenado</div>
+          </div>
+          <div class="dist-card" style="border:1.5px solid var(--accent);">
+            <div class="dist-num" id="dTotal" style="color:var(--green2);">—</div>
+            <div class="dist-lbl">Total de detención</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TÉCNICAS -->
+      <div class="mod open" id="mt1">
+        <div class="mod-head" onclick="toggleMod('mt1')">
+          <div class="mod-icon" style="background:#dff2e8;color:#0f4224;">P</div>
+          <div class="mod-meta"><div class="mod-title">Frenado progresivo</div><div class="mod-sub"><span class="badge bd-green">Uso cotidiano</span></div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk"><p>Presión creciente y gradual sobre el pedal. Al aproximarse a la detención, aliviar levemente para evitar el cabeceo. Ambas manos en el volante durante todo el proceso.</p></div>
+          <div class="grid-2">
+            <div style="border-left:3px solid var(--blue2);background:#eef4fb;border-radius:0 6px 6px 0;padding:12px 14px;">
+              <div style="font-size:10px;font-weight:600;color:#0d2f50;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Escenario — Puesto de control</div>
+              <p style="font-size:13px;color:#0d2f50;line-height:1.55;">Acercarse a un punto fijo de control con suficiente anticipación para no transmitir nerviosismo al conductor y no perder ventaja táctica frenando al último momento.</p>
+            </div>
+            <div style="border-left:3px solid var(--blue2);background:#eef4fb;border-radius:0 6px 6px 0;padding:12px 14px;">
+              <div style="font-size:10px;font-weight:600;color:#0d2f50;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Escenario — Llegada a la escena</div>
+              <p style="font-size:13px;color:#0d2f50;line-height:1.55;">Estacionar en posición táctica (45°, motor orientado al peligro) sin derrapes que expongan flancos o impidan abrir puertas correctamente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="mt2">
+        <div class="mod-head" onclick="toggleMod('mt2')">
+          <div class="mod-icon" style="background:#fef3d0;color:#7a4a05;">B</div>
+          <div class="mod-meta"><div class="mod-title">Frenado de emergencia — Sin ABS</div><div class="mod-sub"><span class="badge bd-amber">Alta demanda</span><span class="badge bd-gray">Requiere práctica</span></div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk"><div class="blk-title">Técnica de bombeo (threshold braking manual)</div></div>
+          <div class="paso"><div class="paso-n">1</div><p>Presionar el pedal de freno con la máxima fuerza posible de manera instantánea.</p></div>
+          <div class="paso"><div class="paso-n">2</div><p>Si se siente o escucha bloqueo de ruedas, aliviar levemente el pedal hasta recuperar la rodadura — sin soltar completamente.</p></div>
+          <div class="paso"><div class="paso-n">3</div><p>Volver a aplicar presión máxima de inmediato. Repetir a 3–5 ciclos por segundo.</p></div>
+          <div class="paso"><div class="paso-n">4</div><p>Mantener los ojos en el espacio libre donde se quiere ir, nunca en el obstáculo.</p></div>
+          <div class="alert-red" style="margin-top:10px;">
+            <p><strong>Error frecuente:</strong> Soltar completamente el pedal al sentir el bloqueo. El objetivo es modular (bajar de 100% a 30%), no soltar (0%). La rueda debe recuperar la rodadura brevemente para volver a frenar con adherencia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="mt3">
+        <div class="mod-head" onclick="toggleMod('mt3')">
+          <div class="mod-icon" style="background:#deeef9;color:#0d2f50;">A</div>
+          <div class="mod-meta"><div class="mod-title">Frenado de emergencia — Con ABS</div><div class="mod-sub"><span class="badge bd-blue">Flota moderna</span></div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="paso"><div class="paso-n">1</div><p>Aplicar presión máxima sobre el pedal y <strong>mantenerla</strong>. No soltar bajo ninguna circunstancia.</p></div>
+          <div class="paso"><div class="paso-n">2</div><p>El ABS generará vibración pulsante y sonido característico. Es normal: el sistema está modulando automáticamente.</p></div>
+          <div class="paso"><div class="paso-n">3</div><p>Mientras se frena, se puede y debe girar el volante para esquivar. El ABS preserva la capacidad de dirección.</p></div>
+          <div class="alert-red" style="margin-top:10px;">
+            <p><strong>Error más común con ABS:</strong> Bombear el pedal por reflejo o soltarlo al sentir la vibración. Ambas acciones desactivan el sistema. La instrucción debe incluir ejercicios específicos para romper este reflejo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="mt4">
+        <div class="mod-head" onclick="toggleMod('mt4')">
+          <div class="mod-icon" style="background:#fde8e6;color:#7b1a11;">C</div>
+          <div class="mod-meta"><div class="mod-title">Frenado en curva</div><div class="mod-sub"><span class="badge bd-red">Alto riesgo</span></div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk"><p>Frenar en curva combina la transferencia de carga al eje delantero (por el freno) con la transferencia lateral (por la fuerza centrífuga). Los neumáticos exteriores se saturan primero. El resultado puede ser subviraje o sobreviraje.</p></div>
+          <div class="alert-red">
+            <p><strong>Si se debe frenar dentro de una curva:</strong> Presión muy baja y progresiva. Reducir levemente el ángulo del volante. Nunca frenar a fondo. La velocidad correcta debe alcanzarse ANTES del ingreso a la curva.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="mt5">
+        <div class="mod-head" onclick="toggleMod('mt5')">
+          <div class="mod-icon" style="background:#d5f0e8;color:#084a36;">M</div>
+          <div class="mod-meta"><div class="mod-title">Frenado motor y uso de marchas</div><div class="mod-sub"><span class="badge bd-teal">Descensos y rutas</span></div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk"><p>En descensos prolongados, el uso continuo de los frenos de disco los sobrecalienta reduciendo su efectividad — fenómeno de "fading". El frenado motor usa el arrastre del motor al bajar marchas, sin calentar los discos.</p></div>
+          <div class="paso"><div class="paso-n">1</div><p>Antes del descenso, reducir a la marcha inmediatamente inferior a la usada en ruta.</p></div>
+          <div class="paso"><div class="paso-n">2</div><p>Usar el freno solo en ráfagas cortas y firmes, no de forma continua.</p></div>
+          <div class="paso"><div class="paso-n">3</div><p>Nunca poner el punto muerto durante el descenso: se pierde el freno motor completamente.</p></div>
+          <div class="alert-amber" style="margin-top:10px;">
+            <p><strong>Relevante para Córdoba:</strong> En patrullajes con descensos repetidos en zona de sierras, los frenos pueden llegar degradados justo al final del descenso, donde puede ser necesaria una detención de emergencia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(6)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(8)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 8: ERRORES -->
+  <div class="section" id="s8">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Módulo 8</div>
+      <div class="cover-title">Errores <span>frecuentes</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Patrones a corregir</div>
+      <div class="section-title">Lo que el instructor debe observar</div>
+      <div class="section-desc">Los errores de conducción en Fuerza Policial Antinarcotráfico tienen patrones repetibles. Identificarlos es el primer paso para corregirlos.</div>
+
+      <div class="grid-2">
+        <div class="blk" style="border-top:3px solid var(--red2);">
+          <div class="blk-title">Confianza excesiva en el 4x4</div>
+          <p>La tracción total mejora el avance, no el frenado. Los 4x4 pesan más y frenan igual o peor. El error es ingresar a curvas más rápido "confiando en el 4x4". El frenado depende del neumático, no de qué ruedas traccionan.</p>
+        </div>
+        <div class="blk" style="border-top:3px solid var(--red2);">
+          <div class="blk-title">Frenar tarde por entrenamiento táctico</div>
+          <p>Los efectivos con entrenamiento en persecución a veces internalizan mantener la velocidad como táctica. Sin separación clara entre conducción táctica y segura, esto genera accidentes en patrullaje cotidiano.</p>
+        </div>
+        <div class="blk" style="border-top:3px solid var(--red2);">
+          <div class="blk-title">Mirar el obstáculo al frenar</div>
+          <p>Instinto natural bajo estrés agudo: fijar la mirada en el peligro. El vehículo sigue la mirada. En emergencia, los ojos deben buscar el espacio libre de inmediato, no el obstáculo.</p>
+        </div>
+        <div class="blk" style="border-top:3px solid var(--red2);">
+          <div class="blk-title">Mano en el cambio al momento de frenar</div>
+          <p>Conducir con una mano en la palanca reduce el tiempo de respuesta. En el momento del freno de emergencia, la mano ya debe estar en el volante. La posición 9 y 15 debe ser permanente.</p>
+        </div>
+        <div class="blk" style="border-top:3px solid var(--red2);">
+          <div class="blk-title">Bombeo demasiado lento (sin ABS)</div>
+          <p>Frecuencia de 1–2 ciclos por segundo mantiene el bloqueo entre ciclos. La cadencia correcta es 3–5 ciclos/segundo. La verbalización en voz alta ("uno-dos-uno-dos") ayuda a imponer el ritmo.</p>
+        </div>
+        <div class="blk" style="border-top:3px solid var(--red2);">
+          <div class="blk-title">Bombear el pedal con ABS</div>
+          <p>El reflejo de bombear al sentir la vibración del ABS lo desactiva. La instrucción debe incluir ejercicios de condicionamiento específicos para romper este patrón antes de que se instale.</p>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(7)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(9)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 9: EJERCICIO PISTA -->
+  <div class="section" id="s9">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Módulo 9 — Pista</div>
+      <div class="cover-title">Ejercicio de <span>frenado</span><br>de emergencia</div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Sin ABS · Técnica de bombeo</div>
+      <div class="section-title">Protocolo completo para instructor</div>
+      <div class="section-desc">Tres fases progresivas. La progresión no es arbitraria: cada fase construye sobre la anterior y tiene criterios objetivos de aprobación.</div>
+
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-val">3 h</div><div class="stat-lbl">Duración total</div></div>
+        <div class="stat-card"><div class="stat-val">4–6</div><div class="stat-lbl">Alumnos por grupo</div></div>
+        <div class="stat-card"><div class="stat-val">150 m</div><div class="stat-lbl">Recta mínima</div></div>
+        <div class="stat-card"><div class="stat-val">70 km/h</div><div class="stat-lbl">Velocidad máxima</div></div>
+      </div>
+
+      <!-- ESQUEMA DE PISTA -->
+      <div class="pista-wrap">
+        <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">Esquema de pista</div>
+        <svg viewBox="0 0 620 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+          <rect x="10" y="60" width="600" height="60" rx="4" fill="#e8e6df" stroke="#c0beB5" stroke-width="1"/>
+          <line x1="310" y1="60" x2="310" y2="120" stroke="#c0beb5" stroke-width="1" stroke-dasharray="5,4"/>
+          <rect x="45" y="56" width="5" height="68" fill="#e74c3c" rx="2"/>
+          <text x="48" y="50" font-size="9" fill="#7b1a11" font-family="Barlow,sans-serif" font-weight="600" text-anchor="middle">INICIO</text>
+          <rect x="185" y="56" width="5" height="68" fill="#e8a020" rx="2"/>
+          <text x="188" y="50" font-size="9" fill="#7a4a05" font-family="Barlow,sans-serif" font-weight="600" text-anchor="middle">60 km/h</text>
+          <rect x="375" y="48" width="7" height="84" fill="#e74c3c" rx="2"/>
+          <text x="379" y="42" font-size="9" fill="#7b1a11" font-family="Barlow,sans-serif" font-weight="700" text-anchor="middle">FRENAR</text>
+          <rect x="530" y="56" width="5" height="68" fill="#27ae60" rx="2"/>
+          <text x="533" y="50" font-size="9" fill="#0f4224" font-family="Barlow,sans-serif" font-weight="600" text-anchor="middle">ZONA OK</text>
+          <path d="M 55 90 L 176 90" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a1)"/>
+          <text x="115" y="84" font-size="8" fill="#666" font-family="Barlow,sans-serif" text-anchor="middle">aceleración</text>
+          <path d="M 196 90 L 367 90" stroke="#185fa5" stroke-width="1.5" marker-end="url(#a1)"/>
+          <text x="281" y="84" font-size="8" fill="#0d2f50" font-family="Barlow,sans-serif" text-anchor="middle">velocidad sostenida</text>
+          <path d="M 386 90 L 522 90" stroke="#c0392b" stroke-width="2" marker-end="url(#a2)"/>
+          <text x="454" y="84" font-size="8" fill="#7b1a11" font-family="Barlow,sans-serif" font-weight="600" text-anchor="middle">FRENADO</text>
+          <text x="358" y="148" font-size="8" fill="#888" font-family="Barlow,sans-serif" text-anchor="middle">← 150 m mínimos →</text>
+          <line x1="190" y1="143" x2="527" y2="143" stroke="#ccc" stroke-width="0.5"/>
+          <defs>
+            <marker id="a1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#666"/></marker>
+            <marker id="a2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#c0392b"/></marker>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- FASES -->
+      <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">Fases del ejercicio</div>
+      <div class="fase-tabs">
+        <div class="fase-tab active" onclick="setFaseTab(0,this)"><div class="fase-tab-num">Fase 1</div><div class="fase-tab-name">Sensibilización</div></div>
+        <div class="fase-tab" onclick="setFaseTab(1,this)"><div class="fase-tab-num">Fase 2</div><div class="fase-tab-name">Técnica de bombeo</div></div>
+        <div class="fase-tab" onclick="setFaseTab(2,this)"><div class="fase-tab-num">Fase 3</div><div class="fase-tab-name">Estímulo imprevisto</div></div>
+      </div>
+
+      <div class="fase-panel active" id="fp0">
+        <div class="blk"><div class="blk-title">Objetivo</div><p>Que el alumno experimente el bloqueo de ruedas conscientemente y comprenda en el cuerpo qué significa perder la capacidad de dirección.</p></div>
+        <div class="blk"><div class="blk-title">Velocidad y condición</div><p><span class="badge bd-amber">40–50 km/h</span><span class="badge bd-green">Pista seca</span><span class="badge bd-gray">Sin restricción de zona</span></p></div>
+        <div class="paso"><div class="paso-n">1</div><p>Briefing 10 min: diferencia entre rueda rodando (adherencia y dirección) vs rueda bloqueada (patín sin dirección). Mostrar el diagrama del círculo de Kamm.</p></div>
+        <div class="paso"><div class="paso-n">2</div><p>Primera pasada "libre": el alumno acelera a 40–50 km/h y pisa el freno a fondo sin técnica. Objetivo: sentir el bloqueo, el ruido y la pérdida de dirección de forma deliberada.</p></div>
+        <div class="paso"><div class="paso-n">3</div><p>El instructor detiene la pasada, señala la marca de bloqueo en el asfalto y la compara con la zona de detención ideal. Pregunta: "¿Pudiste girar mientras frenabas?"</p></div>
+        <div class="paso"><div class="paso-n">4</div><p>Segunda pasada: mismo ejercicio pero el alumno intenta girar levemente el volante mientras frena a fondo. Verificar que no puede hacerlo con ruedas bloqueadas.</p></div>
+        <div class="paso"><div class="paso-n">5</div><p>Repetir con cada alumno. Mínimo 3 pasadas por persona antes de avanzar a Fase 2.</p></div>
+        <div class="alert-green" style="margin-top:10px;"><p><strong>Criterio de avance:</strong> El alumno describe verbalmente por qué la rueda bloqueada pierde dirección y puede identificar cuándo ocurrió durante la pasada.</p></div>
+      </div>
+
+      <div class="fase-panel" id="fp1">
+        <div class="blk"><div class="blk-title">Objetivo</div><p>Incorporar la técnica de bombeo como respuesta motora. El alumno logra detener el vehículo dentro de la zona marcada manteniendo capacidad de dirección.</p></div>
+        <div class="blk"><div class="blk-title">Velocidad y condición</div><p><span class="badge bd-red">60 km/h</span><span class="badge bd-green">Pista seca</span><span class="badge bd-blue">Zona de detención: 35–50 m desde la señal</span></p></div>
+        <div class="paso"><div class="paso-n">1</div><p>Demostración estática: el instructor simula el movimiento del pie sobre el pedal con motor apagado para que el alumno vea la cadencia correcta (3–5 ciclos/seg).</p></div>
+        <div class="paso"><div class="paso-n">2</div><p>Primera pasada técnica a 60 km/h: el alumno cruza la marca de inicio y aplica la técnica de bombeo. El instructor observa desde el lateral.</p></div>
+        <div class="paso"><div class="paso-n">3</div><p>Debriefing inmediato: ¿Detuvo en zona? ¿Se escuchó bloqueo prolongado o ciclos cortos? ¿El volante respondió durante el frenado?</p></div>
+        <div class="paso"><div class="paso-n">4</div><p>Variante dirección: agregar dos conos a 10 m del punto de detención. El alumno frena Y esquiva hacia uno de los lados al salir. Verifica que el bombeo preserva la dirección.</p></div>
+        <div class="paso"><div class="paso-n">5</div><p>Mínimo 5 pasadas por alumno. Registrar en la planilla si logra detenerse en zona y mantener dirección.</p></div>
+        <div class="alert-amber" style="margin-top:10px;"><p><strong>Error típico en esta fase:</strong> Bombeo demasiado lento (1–2 ciclos/seg) o soltar el pedal completamente. Corrección: pedir que cuente en voz alta "uno-dos-uno-dos" para imponer la cadencia.</p></div>
+        <div class="alert-green"><p><strong>Criterio de avance:</strong> El alumno se detiene dentro de la zona en al menos 3 de 5 pasadas consecutivas y puede girar el volante durante el frenado.</p></div>
+      </div>
+
+      <div class="fase-panel" id="fp2">
+        <div class="blk"><div class="blk-title">Objetivo</div><p>Consolidar la técnica bajo condición de estímulo imprevisto. La respuesta debe ser automática, sin tiempo de deliberación consciente.</p></div>
+        <div class="blk"><div class="blk-title">Velocidad y condición</div><p><span class="badge bd-red">60–70 km/h</span><span class="badge bd-amber">Señal aleatoria del instructor</span><span class="badge bd-gray">Variante: pista húmeda</span></p></div>
+        <div class="paso"><div class="paso-n">1</div><p>El instructor se posiciona lateralmente con paleta o bandera. El alumno circula a velocidad constante SIN saber cuándo se dará la señal.</p></div>
+        <div class="paso"><div class="paso-n">2</div><p>La señal se da en distintos puntos de la recta. El alumno debe responder de inmediato aplicando la técnica de bombeo.</p></div>
+        <div class="paso"><div class="paso-n">3</div><p>Variante evasión: junto con la señal de frenado, el instructor indica si debe esquivar derecha o izquierda. El alumno frena y gira simultáneamente.</p></div>
+        <div class="paso"><div class="paso-n">4</div><p>Variante pista mojada: mojar el sector de frenado. Reducir la velocidad a 50 km/h. Observar cómo cambia la distancia de detención.</p></div>
+        <div class="paso"><div class="paso-n">5</div><p>Debriefing grupal final: comparar distancias en seco vs mojado, primer intento vs último. Vincular con la calculadora.</p></div>
+        <div class="alert-red" style="margin-top:10px;"><p><strong>Seguridad:</strong> El instructor nunca se posiciona en el eje del vehículo. Siempre lateral, a mínimo 3 metros del borde del carril. Un solo vehículo en pista por turno.</p></div>
+        <div class="alert-green"><p><strong>Criterio de aprobación:</strong> El alumno se detiene en zona en al menos 4 de 5 pasadas con señal imprevista y puede ejecutar la evasión simultánea sin perder la técnica de bombeo.</p></div>
+      </div>
+
+      <!-- GUÍA DE CORRECCIÓN -->
+      <div style="margin-top:20px;">
+        <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">Guía de corrección para el instructor</div>
+        <table class="tabla">
+          <thead><tr><th>Lo que se ve</th><th>Diagnóstico</th><th>Corrección recomendada</th></tr></thead>
+          <tbody>
+            <tr><td>Bloqueo prolongado continuo</td><td>No hay modulación del pedal</td><td>Pedir que cuente en voz alta durante el bombeo. La verbalización fuerza la cadencia.</td></tr>
+            <tr><td>Pie que abandona el pedal</td><td>Suelta completamente entre ciclos</td><td>"El pie no sale del pedal. Es 100% bajando a 30%, no a 0%."</td></tr>
+            <tr><td>Mirada al cono/obstáculo</td><td>Efecto de atracción visual</td><td>Pedir que mire más allá de la zona de detención antes de iniciar el frenado.</td></tr>
+            <tr><td>Mano en el cambio al frenar</td><td>Posición incorrecta</td><td>Recordar antes de cada pasada: "Manos en 9 y 15 desde que accelerás."</td></tr>
+            <tr><td>Reacción lenta a la señal</td><td>Tiempo de reacción +1,5 seg</td><td>A 60 km/h, 1 seg adicional = 17 m más antes de empezar a frenar. Mostrar con la calculadora.</td></tr>
+            <tr><td>Volantazo al esquivar</td><td>Evasión brusca</td><td>Practicar el esquive sin freno primero para incorporar el movimiento, luego combinarlo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(8)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(10)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 10: REGLAS DE ORO -->
+  <div class="section" id="s10">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Síntesis</div>
+      <div class="cover-title">Las <span>reglas</span><br>de oro</div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Principios irrenunciables</div>
+      <div class="section-title">Lo que no se puede olvidar</div>
+      <div class="section-desc">Siete principios que resumen todo el curso. Son los criterios mínimos que un conductor de Fuerza Policial Antinarcotráfico debe poder aplicar de forma automática.</div>
+
+      <div class="regla">
+        <div class="regla-num">1</div>
+        <div class="regla-body">
+          <div class="regla-title">Enderezar el volante para poder acelerar</div>
+          <div class="regla-text">Nunca acelerar con el volante girado. En curva, el neumático ya usa adherencia para girar; agregar tracción lo satura y provoca derrape. Primero se sale de la curva, luego se acelera.</div>
+        </div>
+      </div>
+
+      <div class="regla">
+        <div class="regla-num">2</div>
+        <div class="regla-body">
+          <div class="regla-title">Frenar con el freno, no con el cambio</div>
+          <div class="regla-text">En emergencia, el freno de disco genera mucho mayor fuerza de detención que el freno motor. Reducir marchas para frenar más rápido es contraproducente y puede desestabilizar el vehículo.</div>
+        </div>
+      </div>
+
+      <div class="regla">
+        <div class="regla-num">3</div>
+        <div class="regla-body">
+          <div class="regla-title">Frenar antes de entrar en la curva, no adentro</div>
+          <div class="regla-text">El freno consume adherencia. Si se entra en curva con el freno aplicado, las ruedas no tienen capacidad suficiente para frenar y girar al mismo tiempo. La velocidad correcta se alcanza en línea recta, antes del vértice.</div>
+        </div>
+      </div>
+
+      <div class="regla">
+        <div class="regla-num">4</div>
+        <div class="regla-body">
+          <div class="regla-title">Manos siempre en el volante antes de frenar o girar</div>
+          <div class="regla-text">En una emergencia no hay tiempo para llevar la mano al volante. La posición 9 y 15 debe mantenerse de forma constante mientras el vehículo está en movimiento.</div>
+        </div>
+      </div>
+
+      <div class="regla">
+        <div class="regla-num">5</div>
+        <div class="regla-body">
+          <div class="regla-title">Ver hacia donde se quiere ir</div>
+          <div class="regla-text">El vehículo sigue la mirada. En una emergencia o derrape, mirar el obstáculo lleva el vehículo hacia él. Hay que mirar el espacio libre por donde se quiere pasar.</div>
+        </div>
+      </div>
+
+      <div class="regla">
+        <div class="regla-num">6</div>
+        <div class="regla-body">
+          <div class="regla-title">Suavidad en los tres controles: volante, freno y acelerador</div>
+          <div class="regla-text">Las acciones bruscas saturan la adherencia disponible. Todo input al vehículo debe ser progresivo. Especialmente crítico en condiciones de baja adherencia: lluvia, tierra, barro.</div>
+        </div>
+      </div>
+
+      <div class="regla">
+        <div class="regla-num">7</div>
+        <div class="regla-body">
+          <div class="regla-title">El cinturón es el primer sistema de seguridad activo</div>
+          <div class="regla-text">Los airbags, el ABS y el control de estabilidad trabajan en función de que el ocupante esté correctamente sujeto. Sin cinturón, todos los demás sistemas pierden eficacia o directamente fallan.</div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(9)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(11)">Planilla de evaluación →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 11: PLANILLA -->
+  <div class="section" id="s11">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Evaluación</div>
+      <div class="cover-title">Planilla del <span>instructor</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Criterios de aprobación</div>
+      <div class="section-title">Registro de desempeño por alumno</div>
+      <div class="section-desc">Completar una planilla por alumno evaluado. Aprobación: 10 o más puntos sobre 14. Por debajo de 10, repetir la fase con fallas detectadas.</div>
+
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;">
+          <label style="font-size:12px;font-weight:600;color:var(--text2);display:block;margin-bottom:4px;">Apellido y nombre</label>
+          <input type="text" id="evalNombre" placeholder="Apellido, Nombre" style="width:100%;font-size:14px;">
+        </div>
+        <div style="flex:1;min-width:150px;">
+          <label style="font-size:12px;font-weight:600;color:var(--text2);display:block;margin-bottom:4px;">Legajo / DNI</label>
+          <input type="text" id="evalLegajo" placeholder="N° de legajo" style="width:100%;font-size:14px;">
+        </div>
+        <div style="flex:1;min-width:130px;">
+          <label style="font-size:12px;font-weight:600;color:var(--text2);display:block;margin-bottom:4px;">Fecha</label>
+          <input type="date" id="evalFecha" style="width:100%;font-size:14px;">
+        </div>
+      </div>
+
+      <div id="evalContainer"></div>
+
+      <div class="score-bar-wrap">
+        <div class="score-nums">
+          <div class="score-main" id="scoreNum">0</div>
+          <div class="score-of">/ 14 puntos</div>
+        </div>
+        <div class="score-track"><div class="score-fill" id="scoreFill" style="width:0%;background:#ccc;"></div></div>
+        <div class="score-verdict" id="scoreVerdict" style="color:var(--text3);">Sin datos</div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button onclick="resetEval()" style="font-size:13px;padding:9px 16px;border-radius:6px;border:1.5px solid var(--border2);background:var(--white);color:var(--text);cursor:pointer;">Limpiar planilla</button>
+        <button onclick="imprimirPlanilla()" class="print-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Imprimir planilla
+        </button>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(10)">← Anterior</button>
+        <button class="btn-nav" onclick="goTo(0)">Volver al inicio</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const TOTAL_SECTIONS = 12;
+let current = 0;
+
+const evalItems = [
+  { grupo: "Postura y preparación previa", items: [
+    "Ajusta el asiento correctamente antes de cada pasada",
+    "Mantiene posición 9 y 15 durante la aceleración",
+    "Cinturón abrochado en todas las pasadas",
+  ]},
+  { grupo: "Fase 1 — Sensibilización", items: [
+    "Identifica verbalmente la sensación de bloqueo de ruedas",
+    "Reconoce la pérdida de dirección con ruedas bloqueadas",
+  ]},
+  { grupo: "Fase 2 — Técnica de bombeo", items: [
+    "Aplica presión inicial máxima de forma inmediata",
+    "Modula el pedal sin abandonarlo entre ciclos",
+    "Cadencia de bombeo de al menos 3 ciclos por segundo",
+    "Mantiene capacidad de dirección durante el frenado",
+    "Se detiene dentro de la zona marcada (mínimo 3 de 5 pasadas)",
+  ]},
+  { grupo: "Fase 3 — Estímulo imprevisto", items: [
+    "Reacciona a la señal en menos de 1,5 segundos",
+    "Mantiene la técnica de bombeo bajo condición imprevista",
+    "Ejecuta evasión lateral sin perder la técnica de frenado",
+    "Se detiene en zona con señal aleatoria (mínimo 4 de 5 pasadas)",
+  ]},
+];
+
+let evalState = {};
+let totalItems = 0;
+
+function buildEval() {
+  const c = document.getElementById('evalContainer');
+  let html = '';
+  let idx = 0;
+  evalItems.forEach(({ grupo, items }) => {
+    html += `<div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px;">${grupo}</div>`;
+    html += `<div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:4px 14px;">`;
+    items.forEach(txt => {
+      html += `<div class="eval-item"><div class="eval-item-row"><div class="eval-cb" id="ecb${idx}" onclick="toggleEval(${idx})"></div><div class="eval-label">${txt}</div></div><textarea class="eval-obs" id="eobs${idx}" placeholder="Observaciones..."></textarea></div>`;
+      evalState[idx] = false;
+      idx++;
+    });
+    html += `</div>`;
+  });
+  totalItems = idx;
+  c.innerHTML = html;
+}
+
+function toggleEval(i) {
+  evalState[i] = !evalState[i];
+  document.getElementById('ecb' + i).classList.toggle('on', evalState[i]);
+  updateScore();
+}
+
+function updateScore() {
+  const done = Object.values(evalState).filter(Boolean).length;
+  const pct = Math.round(done / totalItems * 100);
+  document.getElementById('scoreNum').textContent = done;
+  const fill = document.getElementById('scoreFill');
+  const verdict = document.getElementById('scoreVerdict');
+  fill.style.width = pct + '%';
+  if (done === 0) { fill.style.background = '#ccc'; verdict.textContent = 'Sin datos'; verdict.style.color = 'var(--text3)'; }
+  else if (done < 10) { fill.style.background = '#e74c3c'; verdict.textContent = 'No aprueba'; verdict.style.color = '#7b1a11'; }
+  else if (done < 13) { fill.style.background = '#e8a020'; verdict.textContent = 'Aprobado'; verdict.style.color = '#7a4a05'; }
+  else { fill.style.background = '#27ae60'; verdict.textContent = 'Destacado'; verdict.style.color = '#0f4224'; }
+}
+
+function resetEval() {
+  Object.keys(evalState).forEach(k => { evalState[k] = false; const el = document.getElementById('ecb' + k); if(el) el.classList.remove('on'); const obs = document.getElementById('eobs' + k); if(obs) obs.value = ''; });
+  document.getElementById('evalNombre').value = '';
+  document.getElementById('evalLegajo').value = '';
+  document.getElementById('evalFecha').value = '';
+  updateScore();
+}
+
+function toggleMod(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+function goTo(n) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('s' + n).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach((el, i) => el.classList.toggle('active', i === n));
+  current = n;
+  updateDots();
+  window.scrollTo(0, 0);
+}
+
+function imprimirPlanilla() {
+  // Auto-expand all textareas to show full content before printing
+  document.querySelectorAll('.eval-obs').forEach(ta => {
+    ta.style.height = 'auto';
+    ta.style.height = Math.max(ta.scrollHeight, 48) + 'px';
+  });
+  window.print();
+  // Restore after print dialog closes
+  setTimeout(() => {
+    document.querySelectorAll('.eval-obs').forEach(ta => {
+      ta.style.height = '';
+    });
+  }, 1000);
+}
+
+function buildDots() {
+  const c = document.getElementById('progressDots');
+  let html = '';
+  for (let i = 0; i < TOTAL_SECTIONS; i++) {
+    html += `<div class="pdot${i===0?' active':''}" id="pd${i}" onclick="goTo(${i})"></div>`;
+  }
+  c.innerHTML = html;
+}
+
+function updateDots() {
+  document.querySelectorAll('.pdot').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+function setFaseTab(n, el) {
+  document.querySelectorAll('.fase-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.fase-panel').forEach((p, i) => p.classList.toggle('active', i === n));
+}
+
+// Calculadora
+function calcular() {
+  const v = parseFloat(document.getElementById('calcVel').value);
+  const r = parseFloat(document.getElementById('calcReac').value);
+  const mu = parseFloat(document.getElementById('calcPista').value);
+  const g = 9.8;
+  const vms = v / 3.6;
+  const dR = Math.round(vms * r);
+  const dF = Math.round((vms * vms) / (2 * g * (1 / mu)));
+  document.getElementById('calcVelOut').textContent = v + ' km/h';
+  document.getElementById('calcReacOut').textContent = r.toFixed(1) + ' s';
+  document.getElementById('dReac').textContent = dR + ' m';
+  document.getElementById('dFren').textContent = dF + ' m';
+  document.getElementById('dTotal').textContent = (dR + dF) + ' m';
+}
+
+['calcVel','calcReac','calcPista'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', calcular);
+});
+
+buildDots();
+buildEval();
+calcular();
+</script>
+</body>
+</html>

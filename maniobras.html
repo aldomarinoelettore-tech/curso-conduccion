@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maniobras — Curso de Conducción · Fuerza Policial Antinarcotráfico</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b2a;
+  --navy2: #1a2e42;
+  --navy3: #243b52;
+  --accent: #e8a020;
+  --accent2: #f0b840;
+  --red: #c0392b;
+  --red2: #e74c3c;
+  --green: #1a6b3c;
+  --green2: #27ae60;
+  --blue: #1a4f7a;
+  --blue2: #2980b9;
+  --text: #1a1a2e;
+  --text2: #4a4a6a;
+  --text3: #7a7a9a;
+  --bg: #f4f2ed;
+  --bg2: #eae8e2;
+  --white: #ffffff;
+  --border: rgba(13,27,42,0.12);
+  --border2: rgba(13,27,42,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Barlow', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+
+/* SIDEBAR */
+#sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; background: var(--navy); display: flex; flex-direction: column; z-index: 100; overflow-y: auto; transition: transform 0.3s; }
+.sidebar-header { padding: 28px 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.sidebar-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.sidebar-logo-mark { width: 32px; height: 32px; background: var(--accent); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sidebar-logo-mark svg { width: 18px; height: 18px; }
+.sidebar-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; color: var(--white); letter-spacing: 0.03em; line-height: 1.2; }
+.sidebar-sub { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 4px; }
+.sidebar-nav { padding: 12px 0; flex: 1; }
+.nav-section-label { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 20px 6px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 20px; cursor: pointer; transition: background 0.15s; border-left: 3px solid transparent; }
+.nav-item:hover { background: rgba(255,255,255,0.06); }
+.nav-item.active { background: rgba(232,160,32,0.12); border-left-color: var(--accent); }
+.nav-num { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.6); flex-shrink: 0; }
+.nav-item.active .nav-num { background: var(--accent); color: var(--navy); }
+.nav-label { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.3; }
+.nav-item.active .nav-label { color: var(--white); font-weight: 500; }
+.sidebar-footer { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.08); }
+.sidebar-footer p { font-size: 11px; color: rgba(255,255,255,0.3); line-height: 1.5; }
+.progress-dots { display: flex; align-items: center; gap: 6px; padding: 12px 20px; border-top: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap; }
+.pdot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: background 0.2s; }
+.pdot.active { background: var(--accent); width: 18px; border-radius: 3px; }
+
+/* MAIN */
+#main { margin-left: 260px; min-height: 100vh; }
+
+/* COVER */
+.cover { background: var(--navy); padding: 80px 60px 60px; position: relative; overflow: hidden; }
+.cover::before { content: ''; position: absolute; top: 0; right: 0; width: 400px; height: 100%; background: repeating-linear-gradient(-55deg, rgba(232,160,32,0.04) 0px, rgba(232,160,32,0.04) 1px, transparent 1px, transparent 24px); }
+.cover-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(232,160,32,0.15); border: 1px solid rgba(232,160,32,0.3); border-radius: 4px; padding: 5px 12px; font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 24px; }
+.cover-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 52px; color: var(--white); line-height: 1.0; letter-spacing: -0.01em; margin-bottom: 8px; }
+.cover-title span { color: var(--accent); }
+.cover-subtitle { font-size: 18px; color: rgba(255,255,255,0.55); margin-bottom: 36px; font-weight: 400; }
+.cover-meta { display: flex; gap: 32px; flex-wrap: wrap; }
+.cover-meta-label { font-size: 10px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+.cover-meta-val { font-size: 14px; color: rgba(255,255,255,0.75); font-weight: 500; }
+
+/* CONTENT */
+.content-area { padding: 48px 60px; max-width: 900px; }
+.section-eyebrow { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+.section-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 32px; color: var(--navy); line-height: 1.1; margin-bottom: 6px; }
+.section-desc { font-size: 14px; color: var(--text2); margin-bottom: 32px; max-width: 640px; line-height: 1.6; }
+
+/* SECTIONS */
+.section { display: none; }
+.section.active { display: block; }
+
+/* MOD ACCORDIONS */
+.mod { background: var(--white); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+.mod-head { display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; border-bottom: 1px solid transparent; transition: background 0.15s; }
+.mod-head:hover { background: #faf9f6; }
+.mod.open .mod-head { border-bottom-color: var(--border); }
+.mod-icon { width: 38px; height: 38px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; }
+.mod-meta { flex: 1; }
+.mod-title { font-weight: 600; font-size: 15px; color: var(--text); }
+.mod-sub { font-size: 12px; color: var(--text3); margin-top: 1px; }
+.mod-chevron { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; color: var(--text3); font-size: 16px; }
+.mod.open .mod-chevron { transform: rotate(180deg); }
+.mod-body { display: none; padding: 20px; }
+.mod.open .mod-body { display: block; }
+
+/* CONTENT ELEMENTS */
+.blk { background: #f7f6f2; border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; }
+.blk-title { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+.blk p, .blk li { font-size: 13.5px; color: var(--text); line-height: 1.65; }
+.blk ul { padding-left: 16px; }
+.blk li { padding: 3px 0; }
+
+.alert-red { border-left: 3px solid var(--red2); background: #fdf0ee; border-radius: 0 6px 6px 0; padding: 12px 14px; margin-bottom: 12px; }
+.alert-red p { font-size: 13.5px; color: #7b1a11; line-height: 1.6; }
+.alert-amber { border-left: 3px solid #e8a020; background: #fef8ec; border-radius: 0 6px 6px 0; padding: 12px 14px; margin-bottom: 12px; }
+.alert-amber p { font-size: 13.5px; color: #7a4a05; line-height: 1.6; }
+.alert-green { border-left: 3px solid var(--green2); background: #edf7f1; border-radius: 0 6px 6px 0; padding: 12px 14px; margin-bottom: 12px; }
+.alert-green p { font-size: 13.5px; color: #0f4224; line-height: 1.6; }
+.alert-blue { border-left: 3px solid var(--blue2); background: #eef4fb; border-radius: 0 6px 6px 0; padding: 12px 14px; margin-bottom: 12px; }
+.alert-blue p { font-size: 13.5px; color: #0d2f50; line-height: 1.6; }
+
+.paso { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.paso:last-child { border-bottom: none; }
+.paso-n { width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: var(--white); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.paso p { font-size: 13.5px; color: var(--text); line-height: 1.55; }
+
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px; margin: 2px 3px 2px 0; }
+.bd-navy { background: var(--navy); color: var(--white); }
+.bd-amber { background: #fef3d0; color: #7a4a05; }
+.bd-red { background: #fde8e6; color: #7b1a11; }
+.bd-green { background: #dff2e8; color: #0f4224; }
+.bd-blue { background: #deeef9; color: #0d2f50; }
+.bd-gray { background: #ebebeb; color: #3a3a4a; }
+.bd-teal { background: #d5f0e8; color: #084a36; }
+.bd-purple { background: #eae8fb; color: #3c2f9a; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+
+.stat-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 20px; }
+.stat-card { background: var(--navy); border-radius: 8px; padding: 16px; text-align: center; }
+.stat-val { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; color: var(--accent); }
+.stat-lbl { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 3px; line-height: 1.3; }
+
+.tabla { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
+.tabla th { text-align: left; padding: 9px 12px; background: var(--navy); color: var(--white); font-weight: 600; font-size: 12px; }
+.tabla th:first-child { border-radius: 6px 0 0 0; }
+.tabla th:last-child { border-radius: 0 6px 0 0; }
+.tabla td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; line-height: 1.5; }
+.tabla tr:last-child td { border-bottom: none; }
+.tabla tr:nth-child(even) td { background: #f9f8f5; }
+
+/* NIVEL PILL */
+.nivel-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 12px; }
+.nivel-inicial { background: #deeef9; color: #0d2f50; }
+.nivel-avanzado { background: #fde8e6; color: #7b1a11; }
+
+/* DIAGRAM */
+.diagrama { background: #f0efe9; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+.diagrama-titulo { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+
+/* NAV BUTTONS */
+.nav-btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); }
+.btn-nav { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border2); background: var(--white); color: var(--text); transition: all 0.15s; }
+.btn-nav:hover { background: var(--bg2); }
+.btn-nav.primary { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.btn-nav.primary:hover { background: var(--navy2); }
+
+/* MOBILE */
+.sidebar-toggle { display: none; }
+
+@media print {
+  #sidebar { display: none !important; }
+  #main { margin-left: 0 !important; }
+  .section { display: block !important; }
+  .mod-body { display: block !important; }
+  .cover { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .nav-btns { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  #sidebar { transform: translateX(-260px); }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  .cover { padding: 40px 24px 32px; }
+  .cover-title { font-size: 36px; }
+  .content-area { padding: 32px 20px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: repeat(2,1fr); }
+  .sidebar-toggle { display: flex; align-items: center; justify-content: center; position: fixed; bottom: 20px; right: 20px; width: 48px; height: 48px; background: var(--navy); border-radius: 50%; z-index: 200; cursor: pointer; border: none; color: white; font-size: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </div>
+      <div class="sidebar-title">Maniobras en Pista</div>
+    </div>
+    <div class="sidebar-sub">Fuerza Policial Antinarcotráfico</div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Introducción</div>
+    <div class="nav-item active" onclick="goTo(0)">
+      <div class="nav-num">—</div>
+      <div class="nav-label">Portada y marco general</div>
+    </div>
+    <div class="nav-item" onclick="goTo(1)">
+      <div class="nav-num">I</div>
+      <div class="nav-label">Vehículos e instructor</div>
+    </div>
+
+    <div class="nav-section-label">Nivel Inicial</div>
+    <div class="nav-item" onclick="goTo(2)">
+      <div class="nav-num">1</div>
+      <div class="nav-label">Frenado — seco y mojado</div>
+    </div>
+    <div class="nav-item" onclick="goTo(3)">
+      <div class="nav-num">2</div>
+      <div class="nav-label">Slalom</div>
+    </div>
+    <div class="nav-item" onclick="goTo(4)">
+      <div class="nav-num">3</div>
+      <div class="nav-label">Maniobra de esquive</div>
+    </div>
+    <div class="nav-item" onclick="goTo(5)">
+      <div class="nav-num">4</div>
+      <div class="nav-label">Círculo — Skid Pad</div>
+    </div>
+    <div class="nav-item" onclick="goTo(6)">
+      <div class="nav-num">5</div>
+      <div class="nav-label">Maniobra de retroceso</div>
+    </div>
+
+    <div class="nav-section-label">Nivel Avanzado</div>
+    <div class="nav-item" onclick="goTo(7)">
+      <div class="nav-num">6</div>
+      <div class="nav-label">Frenado sin ABS</div>
+    </div>
+    <div class="nav-item" onclick="goTo(8)">
+      <div class="nav-num">7</div>
+      <div class="nav-label">Circuito completo</div>
+    </div>
+    <div class="nav-item" onclick="goTo(9)">
+      <div class="nav-num">8</div>
+      <div class="nav-label">Esquive asfalto / tierra</div>
+    </div>
+    <div class="nav-item" onclick="goTo(10)">
+      <div class="nav-num">9</div>
+      <div class="nav-label">Frenado con esquive</div>
+    </div>
+
+    <div class="nav-section-label">Logística</div>
+    <div class="nav-item" onclick="goTo(11)">
+      <div class="nav-num">◼</div>
+      <div class="nav-label">El predio</div>
+    </div>
+    <div class="nav-item" onclick="goTo(12)">
+      <div class="nav-num">◼</div>
+      <div class="nav-label">Estructura del curso</div>
+    </div>
+  </div>
+
+  <div class="progress-dots" id="progressDots"></div>
+
+  <div class="sidebar-footer">
+    <p>Ejercicios para la conducción de vehículos · v2</p>
+  </div>
+</nav>
+
+<button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Menú">☰</button>
+
+<main id="main">
+
+  <!-- S0: PORTADA -->
+  <div class="section active" id="s0">
+    <div class="cover">
+      <div class="cover-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Fuerza Policial Antinarcotráfico
+      </div>
+      <div class="cover-title">Maniobras del<br><span>Curso de Conducción</span></div>
+      <div class="cover-subtitle">Ejercicios prácticos en pista · Nivel inicial y avanzado</div>
+      <div class="cover-meta">
+        <div class="cover-meta-item"><div class="cover-meta-label">Niveles</div><div class="cover-meta-val">Inicial y Avanzado</div></div>
+        <div class="cover-meta-item"><div class="cover-meta-label">Ejercicios</div><div class="cover-meta-val">9 maniobras</div></div>
+        <div class="cover-meta-item"><div class="cover-meta-label">Duración por nivel</div><div class="cover-meta-val">1 hora aprox.</div></div>
+        <div class="cover-meta-item"><div class="cover-meta-label">Frecuencia</div><div class="cover-meta-val">Mensual</div></div>
+      </div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Objetivo del instructivo</div>
+      <div class="section-title">Método con herramientas y ejercicios progresivos</div>
+      <div class="section-desc">Documentar un método con herramientas y ejercicios para mejorar las aptitudes de conductores de vehículos de la flota. El conductor aumentará su confianza y técnica, influyendo directamente en sus habilidades conductivas y la seguridad en general.</div>
+
+      <div class="grid-2">
+        <div style="background:var(--navy);border-radius:8px;padding:20px;">
+          <div style="font-size:11px;font-weight:600;color:#deeef9;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">Nivel Inicial</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--white);margin-bottom:8px;">5 ejercicios base</div>
+          <p style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;">Frenado, slalom, esquive, skid pad y retroceso. Fundamentos de control del vehículo en condiciones exigentes.</p>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--border);border-top:4px solid var(--red2);border-radius:8px;padding:20px;">
+          <div style="font-size:11px;font-weight:600;color:#7b1a11;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">Nivel Avanzado</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--navy);margin-bottom:8px;">4 ejercicios de alta exigencia</div>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6;">Frenado sin ABS, circuito integrado, esquive asfalto/tierra y frenado con esquive combinado.</p>
+        </div>
+      </div>
+
+      <div class="alert-blue" style="margin-top:8px;">
+        <p><strong>Ejercitación periódica:</strong> Debe ser una práctica mensual para lograr un aprendizaje naturalmente adquirido, en un predio adaptado para tal fin, con un instructor dedicado exclusivamente a esta tarea.</p>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav primary" onclick="goTo(1)">Comenzar →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S1: VEHÍCULOS E INSTRUCTOR -->
+  <div class="section" id="s1">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Introducción</div>
+      <div class="cover-title">Vehículos e <span>instructor</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Antes de comenzar</div>
+      <div class="section-title">Condiciones generales del curso</div>
+      <div class="section-desc">Los vehículos y el instructor son los dos recursos críticos del curso. Su selección y preparación determinan la calidad del aprendizaje y la seguridad de cada ejercicio.</div>
+
+      <div class="mod open" id="mv1">
+        <div class="mod-head" onclick="toggleMod('mv1')">
+          <div class="mod-icon" style="background:#deeef9;color:#0d2f50;">V</div>
+          <div class="mod-meta"><div class="mod-title">Los vehículos</div><div class="mod-sub">Selección, estado y consumo estimado</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk"><p>Principalmente creado para coches (autos y camionetas). No habría inconveniente en adaptarlo a motocicletas con las medidas de seguridad correspondientes.</p></div>
+          <div class="blk">
+            <div class="blk-title">Variedad como herramienta pedagógica</div>
+            <p>Se debe considerar el uso de cualquier vehículo disponible sin importar su tipo o configuración. Notar las diferencias entre tracción delantera y trasera es parte del aprendizaje práctico. A los efectos del aprendizaje, cualquier vehículo es útil y la variedad contribuye a la experiencia.</p>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Neumáticos — uso de material descartado</div>
+            <p>Los neumáticos desechados en gomerías (que llegaron al límite legal de desgaste) son útiles para este curso por tener un pequeño resto de vida útil. El único efecto es que disminuye la velocidad de hidroplaneo: el auto pierde adherencia abruptamente a menor velocidad que con neumáticos en buen estado. Son útiles incluso en piso mojado para los ejercicios.</p>
+          </div>
+          <div class="alert-amber">
+            <p><strong>Consumo estimado por vehículo:</strong> Dependiendo de la intensidad del curso, cada vehículo consumirá al menos 2 neumáticos por día. Se debe contar con provisión de neumáticos y pastillas de freno antes de cada jornada.</p>
+          </div>
+          <div class="alert-red">
+            <p><strong>Desgaste prematuro:</strong> Los vehículos serán sometidos a uso intenso que desgasta prematuramente casi todos sus componentes mecánicos, principalmente neumáticos y frenos. Planificar el mantenimiento en consecuencia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod open" id="mv2">
+        <div class="mod-head" onclick="toggleMod('mv2')">
+          <div class="mod-icon" style="background:#dff2e8;color:#0f4224;">I</div>
+          <div class="mod-meta"><div class="mod-title">El instructor</div><div class="mod-sub">Perfil, responsabilidades y criterios de evaluación</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <div class="blk-title">Formación mínima requerida</div>
+            <p>La persona a cargo debe recibir instrucción básica en dinámica del vehículo y conducción para poder asistir a los alumnos, determinar errores y correcciones.</p>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Conceptos que el instructor debe dominar</div>
+            <ul>
+              <li>Postura de conducción: manos al volante, extensión de brazos y piernas</li>
+              <li>Neumáticos: presión de aire y estado</li>
+              <li>Maniobras y estabilidad vehicular</li>
+              <li>Sistemas de seguridad: control de tracción, estabilidad y ABS</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Puntos de evaluación</div>
+            <p>El instructor es responsable de la evaluación objetiva (velocidad y tiempo) y subjetiva (observaciones empíricas). Los cuatro puntos a evaluar en cada ejercicio:</p>
+          </div>
+          <div class="grid-2" style="margin-top:0;">
+            <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px;text-align:center;">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;color:var(--navy);margin-bottom:4px;">Precisión</div>
+              <p style="font-size:12px;color:var(--text2);">Exactitud en la ejecución de cada maniobra</p>
+            </div>
+            <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px;text-align:center;">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;color:var(--navy);margin-bottom:4px;">Confianza</div>
+              <p style="font-size:12px;color:var(--text2);">Seguridad y decisión del conductor</p>
+            </div>
+            <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px;text-align:center;">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;color:var(--navy);margin-bottom:4px;">Tensión</div>
+              <p style="font-size:12px;color:var(--text2);">Nivel de tensión muscular y mental observado</p>
+            </div>
+            <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px;text-align:center;">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;color:var(--navy);margin-bottom:4px;">Aprendizaje</div>
+              <p style="font-size:12px;color:var(--text2);">Curva de mejora entre intentos</p>
+            </div>
+          </div>
+          <div class="alert-blue" style="margin-top:4px;">
+            <p><strong>Importancia de la dedicación exclusiva:</strong> El instructor dedicado exclusivamente gana experiencia progresiva en la lectura de los alumnos. Esto es lo que permite detectar errores sutiles y dar correcciones precisas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="mv3">
+        <div class="mod-head" onclick="toggleMod('mv3')">
+          <div class="mod-icon" style="background:#fef3d0;color:#7a4a05;">E</div>
+          <div class="mod-meta"><div class="mod-title">Dinámica general de los ejercicios</div><div class="mod-sub">Velocidad, progresión y valoración</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <p>Los ejercicios se ejecutan a una velocidad de inicio determinada, que depende de las dimensiones del ejercicio o circuito, la adherencia del piso y las características del vehículo y neumáticos.</p>
+          </div>
+          <div class="grid-2">
+            <div class="blk">
+              <div class="blk-title">Progresión de velocidad</div>
+              <p>A medida que el conductor avanza en el aprendizaje, la dificultad se aumenta incrementando la velocidad en valores de 5 km/h. Si no supera el ejercicio, se vuelve a la velocidad anterior hasta lograrlo.</p>
+            </div>
+            <div class="blk">
+              <div class="blk-title">Valoración objetiva</div>
+              <p>Se da por la distancia, la velocidad de ejecución o el tiempo empleado, según el tipo de ejercicio. Se complementa con la evaluación subjetiva del instructor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(0)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(2)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: FRENADO -->
+  <div class="section" id="s2">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Nivel Inicial · Ejercicio 1</div>
+      <div class="cover-title">Frenado<br><span>seco y mojado</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Ejercicio fundamental</div>
+      <div class="section-title">Frenada de emergencia en línea recta</div>
+      <div class="section-desc">El frenado en línea recta es la base de todos los demás ejercicios. Sin una frenada eficiente, ninguna otra maniobra puede ejecutarse con seguridad.</div>
+
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-val">Recta</div><div class="stat-lbl">Configuración</div></div>
+        <div class="stat-card"><div class="stat-val">40–70</div><div class="stat-lbl">km/h de trabajo</div></div>
+        <div class="stat-card"><div class="stat-val">Metros</div><div class="stat-lbl">Valoración objetiva</div></div>
+        <div class="stat-card"><div class="stat-val">Seco+Mojado</div><div class="stat-lbl">Condiciones</div></div>
+      </div>
+
+      <div class="mod open" id="mf1">
+        <div class="mod-head" onclick="toggleMod('mf1')">
+          <div class="mod-icon" style="background:#deeef9;color:#0d2f50;">D</div>
+          <div class="mod-meta"><div class="mod-title">Descripción del ejercicio</div><div class="mod-sub">Mecánica y configuración básica</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="paso"><div class="paso-n">1</div><p>Alcanzar la velocidad de inicio determinada para la sesión (ejemplo: 40 km/h).</p></div>
+          <div class="paso"><div class="paso-n">2</div><p>Al llegar al cono de referencia, iniciar una frenada fuerte e inmediata.</p></div>
+          <div class="paso"><div class="paso-n">3</div><p>Medir en metros la distancia desde el cono hasta el punto de detención completa.</p></div>
+          <div class="paso"><div class="paso-n">4</div><p>Repetir el ejercicio. La distancia mínima de frenado será la óptima para ese vehículo y condiciones del día.</p></div>
+          <div class="alert-amber" style="margin-top:12px;">
+            <p><strong>Versión mejorada:</strong> Usar un semáforo controlado a distancia por el instructor. De este modo también se evalúa el tiempo de reacción del conductor, no solo la distancia de frenado.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod open" id="mf2">
+        <div class="mod-head" onclick="toggleMod('mf2')">
+          <div class="mod-icon" style="background:#fef3d0;color:#7a4a05;">V</div>
+          <div class="mod-meta"><div class="mod-title">Velocidades de trabajo y objetivos</div><div class="mod-sub">Mínimo dos velocidades distintas</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <p>Es fundamental realizarlo a al menos dos velocidades distintas para que el conductor tome conciencia del impacto determinante del exceso de velocidad en la capacidad de frenado. Por ejemplo: 40 y 70 km/h si el predio lo permite.</p>
+          </div>
+          <div class="alert-blue">
+            <p><strong>Valoración comparativa:</strong> La distancia puede variar considerablemente por diferencias de vehículo, neumáticos, temperatura y condiciones del suelo. Se recomienda tomar la distancia como referencia manteniendo estas condiciones dentro de lo posible. Para un vehículo dado, en un mismo día, es válido comparar distancias entre distintos conductores o intentos.</p>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Objetivo pedagógico</div>
+            <p>Que el conductor se familiarice con las reacciones necesarias, fuerzas de frenado y respuestas del vehículo. En ocasiones el conductor no aplica suficiente fuerza o reacciona suavemente — la frenada y la confianza mejoran notablemente con la práctica repetida.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod open" id="mf3">
+        <div class="mod-head" onclick="toggleMod('mf3')">
+          <div class="mod-icon" style="background:#dff2e8;color:#0f4224;">M</div>
+          <div class="mod-meta"><div class="mod-title">Frenado en mojado con ABS</div><div class="mod-sub">Recomendado para todos los conductores</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <p>El frenado en mojado con ABS es seguro y se recomienda que todos los conductores lo practiquen al menos una vez para conocer las reacciones del vehículo, especialmente del pedal de freno. De esta forma el conductor puede familiarizarse con la respuesta y advertir la notable diferencia en la distancia de frenado seco vs. mojado.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="mf4">
+        <div class="mod-head" onclick="toggleMod('mf4')">
+          <div class="mod-icon" style="background:#fde8e6;color:#7b1a11;">!</div>
+          <div class="mod-meta"><div class="mod-title">Consideraciones de seguridad</div><div class="mod-sub">Temperatura de frenos y calidad del líquido</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="alert-red">
+            <p><strong>Fallo por sobrecalentamiento:</strong> Los vehículos pueden presentar fallos en los frenos por exceso de temperatura debido a las repeticiones seguidas. Si un vehículo falla, dar más tiempo a los frenos para enfriarse espaciando los intentos.</p>
+          </div>
+          <div class="alert-red">
+            <p><strong>Líquido de frenos:</strong> Líquido de freno viejo o de mala calidad aumenta considerablemente estos fallos. Verificar el estado del líquido antes de cada jornada de entrenamiento intensivo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(1)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(3)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3: SLALOM -->
+  <div class="section" id="s3">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Nivel Inicial · Ejercicio 2</div>
+      <div class="cover-title"><span>Slalom</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Integración conductor-vehículo</div>
+      <div class="section-title">Percepción de dimensiones y coordinación</div>
+      <div class="section-desc">El slalom es un ejercicio simple que crea una gran integración entre el conductor y el vehículo. A baja velocidad desarrolla la percepción de dimensiones; a alta velocidad, la coordinación y la asimilación del comportamiento dinámico.</div>
+
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-val">10–20 m</div><div class="stat-lbl">Separación entre conos</div></div>
+        <div class="stat-card"><div class="stat-val">~45</div><div class="stat-lbl">km/h a 15 m entre conos</div></div>
+        <div class="stat-card"><div class="stat-val">Constante</div><div class="stat-lbl">Velocidad de ejecución</div></div>
+        <div class="stat-card"><div class="stat-val">2 vel.</div><div class="stat-lbl">Recomendadas por sesión</div></div>
+      </div>
+
+      <div class="mod open" id="ms1">
+        <div class="mod-head" onclick="toggleMod('ms1')">
+          <div class="mod-icon" style="background:#deeef9;color:#0d2f50;">C</div>
+          <div class="mod-meta"><div class="mod-title">Configuración de conos</div><div class="mod-sub">Distancias y velocidades de referencia</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="diagrama">
+            <div class="diagrama-titulo">Esquema de disposición</div>
+            <svg viewBox="0 0 560 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+              <rect width="560" height="100" fill="none"/>
+              <!-- Lane -->
+              <rect x="10" y="35" width="540" height="30" rx="3" fill="#e8e6df" stroke="#c0beb5" stroke-width="1"/>
+              <!-- Cones arriba e abajo alternados -->
+              <polygon points="55,35 60,22 65,35" fill="#e74c3c"/>
+              <polygon points="55,65 60,78 65,65" fill="#e74c3c"/>
+              <polygon points="165,35 170,22 175,35" fill="#e74c3c"/>
+              <polygon points="165,65 170,78 175,65" fill="#e74c3c"/>
+              <polygon points="275,35 280,22 285,35" fill="#e74c3c"/>
+              <polygon points="275,65 280,78 285,65" fill="#e74c3c"/>
+              <polygon points="385,35 390,22 395,35" fill="#e74c3c"/>
+              <polygon points="385,65 390,78 395,65" fill="#e74c3c"/>
+              <polygon points="495,35 500,22 505,35" fill="#e74c3c"/>
+              <polygon points="495,65 500,78 505,65" fill="#e74c3c"/>
+              <!-- Path -->
+              <path d="M 30 50 Q 60 28 110 50 Q 170 72 220 50 Q 280 28 330 50 Q 390 72 440 50 Q 500 28 540 50" fill="none" stroke="#185fa5" stroke-width="2" stroke-dasharray="5,3"/>
+              <!-- Labels -->
+              <text x="110" y="18" font-size="9" fill="#888" font-family="Barlow,sans-serif" text-anchor="middle">↔ 10–20 m ↔</text>
+              <line x1="60" y1="13" x2="170" y2="13" stroke="#bbb" stroke-width="0.5"/>
+              <!-- Arrow direction -->
+              <path d="M 15 50 L 30 50" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+              <text x="18" y="45" font-size="8" fill="#666" font-family="Barlow,sans-serif">→</text>
+              <defs><marker id="arr" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#444"/></marker></defs>
+            </svg>
+          </div>
+          <table class="tabla">
+            <thead><tr><th>Separación entre conos</th><th>Velocidad media referencial</th><th>Qué se entrena</th></tr></thead>
+            <tbody>
+              <tr><td>10 m</td><td>Baja (20–30 km/h)</td><td>Percepción de dimensiones del vehículo — límites del paragolpes y ruedas</td></tr>
+              <tr><td>15 m</td><td>~45 km/h (varía entre vehículos)</td><td>Reacciones de los brazos, coordinación, asimilación de movimientos</td></tr>
+              <tr><td>20 m</td><td>Alta (50–60 km/h)</td><td>Comportamiento dinámico del vehículo, transferencia de carga lateral</td></tr>
+            </tbody>
+          </table>
+          <div class="alert-blue">
+            <p><strong>Referencia:</strong> A 15 m entre conos, la velocidad media de paso de un vehículo estándar es de 45 km/h, variando considerablemente entre vehículos. Se recomienda realizar el ejercicio a dos separaciones distintas para contrastar las experiencias.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="ms2">
+        <div class="mod-head" onclick="toggleMod('ms2')">
+          <div class="mod-icon" style="background:#fef3d0;color:#7a4a05;">E</div>
+          <div class="mod-meta"><div class="mod-title">Ejecución y valoración</div><div class="mod-sub">Velocidad constante, evaluación por fluidez</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk"><p>El ejercicio se realiza a velocidad constante durante todo el recorrido. No se frena entre conos: el conductor solo gira el volante manteniendo la velocidad acordada con el instructor.</p></div>
+          <div class="blk">
+            <div class="blk-title">Valoración objetiva</div>
+            <p>Velocidad máxima a la que se completa el slalom sin derribar conos. A mayor velocidad sostenida sin errores, mejor puntuación.</p>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Valoración subjetiva del instructor</div>
+            <p>Fluidez de los movimientos del volante, nivel de tensión visible, anticipación del siguiente cono, postura durante la maniobra.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(2)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(4)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4: MANIOBRA DE ESQUIVE -->
+  <div class="section" id="s4">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Nivel Inicial · Ejercicio 3</div>
+      <div class="cover-title">Maniobra de <span>esquive</span><br><span style="color:rgba(255,255,255,0.5);font-size:32px;">Test del alce</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Slalom + cambio de carril</div>
+      <div class="section-title">La maniobra más exigente del nivel inicial</div>
+      <div class="section-desc">Combina un slalom con un cambio de carril, lo que resulta muchas veces inestable y difícil de resolver. Es la maniobra que más pone a prueba el límite del vehículo y la habilidad del conductor.</div>
+
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-val">40–50</div><div class="stat-lbl">km/h de inicio</div></div>
+        <div class="stat-card"><div class="stat-val">+5 km/h</div><div class="stat-lbl">Incrementos</div></div>
+        <div class="stat-card"><div class="stat-val">Vel. máx.</div><div class="stat-lbl">Valoración objetiva</div></div>
+        <div class="stat-card"><div class="stat-val">0 conos</div><div class="stat-lbl">Objetivo</div></div>
+      </div>
+
+      <div class="mod open" id="me1">
+        <div class="mod-head" onclick="toggleMod('me1')">
+          <div class="mod-icon" style="background:#deeef9;color:#0d2f50;">D</div>
+          <div class="mod-meta"><div class="mod-title">Descripción y configuración</div><div class="mod-sub">Disposición de conos y secuencia</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="diagrama">
+            <div class="diagrama-titulo">Esquema del test del alce (vista superior)</div>
+            <svg viewBox="0 0 600 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+              <!-- Carriles -->
+              <rect x="10" y="20" width="580" height="45" rx="3" fill="#e8e6df" stroke="#c0beb5" stroke-width="1"/>
+              <rect x="10" y="75" width="580" height="45" rx="3" fill="#dde8f0" stroke="#a8c0d0" stroke-width="1"/>
+              <text x="15" y="48" font-size="9" fill="#888" font-family="Barlow,sans-serif">Carril 1</text>
+              <text x="15" y="103" font-size="9" fill="#888" font-family="Barlow,sans-serif">Carril 2</text>
+              <!-- Sección inicio - conos de carril 1 -->
+              <polygon points="10,20 15,10 20,20" fill="#e74c3c"/>
+              <polygon points="10,65 15,75 20,65" fill="#e74c3c"/>
+              <polygon points="80,20 85,10 90,20" fill="#e74c3c"/>
+              <polygon points="80,65 85,75 90,65" fill="#e74c3c"/>
+              <polygon points="150,20 155,10 160,20" fill="#e74c3c"/>
+              <polygon points="150,65 155,75 160,65" fill="#e74c3c"/>
+              <!-- Zona de transición -->
+              <polygon points="230,20 235,10 240,20" fill="#e8a020"/>
+              <polygon points="230,65 235,75 240,65" fill="#e8a020"/>
+              <polygon points="230,75 235,65 240,75" fill="#e8a020"/>
+              <polygon points="230,120 235,130 240,120" fill="#e8a020"/>
+              <!-- Sección salida - conos carril 2 -->
+              <polygon points="320,75 325,65 330,75" fill="#27ae60"/>
+              <polygon points="320,120 325,130 330,120" fill="#27ae60"/>
+              <polygon points="410,75 415,65 420,75" fill="#27ae60"/>
+              <polygon points="410,120 415,130 420,120" fill="#27ae60"/>
+              <polygon points="500,75 505,65 510,75" fill="#27ae60"/>
+              <polygon points="500,120 505,130 510,120" fill="#27ae60"/>
+              <!-- Trayectoria -->
+              <path d="M 30 42 L 200 42 Q 260 42 280 97 L 550 97" fill="none" stroke="#185fa5" stroke-width="2" stroke-dasharray="5,3"/>
+              <!-- Labels -->
+              <text x="100" y="13" font-size="9" fill="#e74c3c" font-family="Barlow,sans-serif" font-weight="600">Recta de aceleración</text>
+              <text x="250" y="13" font-size="9" fill="#e8a020" font-family="Barlow,sans-serif" font-weight="600">Zona de esquive</text>
+              <text x="390" y="65" font-size="9" fill="#27ae60" font-family="Barlow,sans-serif" font-weight="600">Carril de salida</text>
+              <text x="235" y="135" font-size="8" fill="#888" font-family="Barlow,sans-serif" text-anchor="middle">↑ levantar pie del acelerador</text>
+            </svg>
+          </div>
+          <div class="paso"><div class="paso-n">1</div><p>Inicio en línea recta a velocidad constante en el carril de origen.</p></div>
+          <div class="paso"><div class="paso-n">2</div><p>Al llegar al último cono de la sección de inicio, levantar el pie del acelerador.</p></div>
+          <div class="paso"><div class="paso-n">3</div><p>Ejecutar el cambio de carril esquivando la zona de transición según la disposición de conos.</p></div>
+          <div class="paso"><div class="paso-n">4</div><p>Estabilizar el vehículo en el carril de salida sin tocar ningún cono.</p></div>
+        </div>
+      </div>
+
+      <div class="mod open" id="me2">
+        <div class="mod-head" onclick="toggleMod('me2')">
+          <div class="mod-icon" style="background:#fef3d0;color:#7a4a05;">P</div>
+          <div class="mod-meta"><div class="mod-title">Progresión y características</div><div class="mod-sub">Límites del vehículo y del conductor</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <p>Se comienza a 40 o 50 km/h según el vehículo, con aumentos de 5 km/h. Al acercarse al límite del vehículo, 2 km/h de variación causan una diferencia enorme. El resultado varía considerablemente entre vehículos.</p>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Características típicas de la maniobra</div>
+            <p>Es característica por los violentos giros de volante. En algunos vehículos se hace notable la falla en el sistema de dirección asistida, que se pone muy dura de repente. Es común perder el control del vehículo si no cuenta con control de estabilidad (ESP).</p>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Valoración objetiva</div>
+            <p>Máxima velocidad de ingreso sin tocar los conos. El resultado es muy dependiente del vehículo utilizado.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="me3">
+        <div class="mod-head" onclick="toggleMod('me3')">
+          <div class="mod-icon" style="background:#fde8e6;color:#7b1a11;">!</div>
+          <div class="mod-meta"><div class="mod-title">Consideraciones de seguridad</div><div class="mod-sub">Vehículos no recomendados</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="alert-red">
+            <p><strong>Riesgo de vuelco:</strong> Ciertos vehículos pueden no ser recomendables para esta maniobra: los muy angostos, muy altos o con amortiguadores en mal estado. En algunos casos pueden resultar en vehículos volcados. Evaluar el vehículo antes de intentar velocidades altas en esta maniobra.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(3)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(5)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S5: CÍRCULO / SKID PAD -->
+  <div class="section" id="s5">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Nivel Inicial · Ejercicio 4</div>
+      <div class="cover-title">Círculo<br><span>Skid Pad</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Límite de adherencia</div>
+      <div class="section-title">Control en el límite de tracción lateral</div>
+      <div class="section-desc">El Skid Pad es el ejercicio que más desarrolla la coordinación fina del conductor. Sensible al volante y al acelerador, enseña a mantener el vehículo en el límite de adherencia sin perder el control.</div>
+
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-val">15–30 m</div><div class="stat-lbl">Radio del círculo</div></div>
+        <div class="stat-card"><div class="stat-val">Tiempo</div><div class="stat-lbl">Valoración objetiva</div></div>
+        <div class="stat-card"><div class="stat-val">Precisión</div><div class="stat-lbl">Valoración subjetiva</div></div>
+        <div class="stat-card"><div class="stat-val">Max. vel.</div><div class="stat-lbl">Objetivo</div></div>
+      </div>
+
+      <div class="mod open" id="msk1">
+        <div class="mod-head" onclick="toggleMod('msk1')">
+          <div class="mod-icon" style="background:#deeef9;color:#0d2f50;">C</div>
+          <div class="mod-meta"><div class="mod-title">Configuración y ejecución</div><div class="mod-sub">Círculo pintado de 15 a 30 m de radio</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="diagrama">
+            <div class="diagrama-titulo">Vista superior — círculo de skid pad</div>
+            <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="width:220px;display:block;margin:0 auto;">
+              <circle cx="120" cy="120" r="90" fill="none" stroke="#c0beb5" stroke-width="1.5" stroke-dasharray="6,4"/>
+              <circle cx="120" cy="120" r="90" fill="#e8e6df" stroke="#b0aea5" stroke-width="1"/>
+              <circle cx="120" cy="120" r="20" fill="#f4f2ed" stroke="#c0beb5" stroke-width="1"/>
+              <path d="M 120 32 A 88 88 0 1 1 119.9 32" fill="none" stroke="#185fa5" stroke-width="2.5" stroke-dasharray="8,4" marker-end="url(#arrc)"/>
+              <text x="120" y="124" font-size="10" fill="#888" font-family="Barlow,sans-serif" text-anchor="middle">radio</text>
+              <text x="120" y="136" font-size="10" fill="#888" font-family="Barlow,sans-serif" text-anchor="middle">15–30 m</text>
+              <line x1="120" y1="30" x2="120" y2="120" stroke="#bbb" stroke-width="0.5" stroke-dasharray="3,3"/>
+              <defs><marker id="arrc" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#185fa5"/></marker></defs>
+            </svg>
+          </div>
+          <div class="blk" style="margin-top:10px;">
+            <p>Se dispone un círculo pintado en el asfalto (pintado es mejor que conos) de 15 a 30 metros de radio. El conductor debe girar alrededor del círculo a la mayor velocidad posible manteniendo el vehículo sobre la línea.</p>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Sensibilidad del ejercicio</div>
+            <p>El skid pad es muy sensible al volante y al pedal del acelerador. Pequeñas variaciones en cualquiera de los dos controles modifican significativamente la trayectoria. Esto lo hace ideal para desarrollar la coordinación fina.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="msk2">
+        <div class="mod-head" onclick="toggleMod('msk2')">
+          <div class="mod-icon" style="background:#fef3d0;color:#7a4a05;">V</div>
+          <div class="mod-meta"><div class="mod-title">Valoración</div><div class="mod-sub">Tiempo de vuelta y precisión de línea</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="grid-2">
+            <div class="blk">
+              <div class="blk-title">Objetiva — tiempo</div>
+              <p>Se mide el tiempo de vuelta completa al círculo. Menor tiempo a igual radio = mayor velocidad de paso = mejor desempeño.</p>
+            </div>
+            <div class="blk">
+              <div class="blk-title">Subjetiva — precisión</div>
+              <p>El instructor evalúa la dispersión de la línea de marcha. El objetivo ideal es mantenerse exactamente sobre la línea pintada durante toda la vuelta.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(4)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(6)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6: RETROCESO -->
+  <div class="section" id="s6">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Nivel Inicial · Ejercicio 5</div>
+      <div class="cover-title">Maniobra de <span>retroceso</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Conducción en reversa</div>
+      <div class="section-title">Control a alta velocidad en marcha atrás</div>
+      <div class="section-desc">Un ejercicio que desafía la intuición del conductor. A baja velocidad es fácil; a alta velocidad, el vehículo se comporta de manera inusual: inestable en la dirección y con frenos menos efectivos.</div>
+
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-val">100 m</div><div class="stat-lbl">Longitud recomendada</div></div>
+        <div class="stat-card"><div class="stat-val">Reversa</div><div class="stat-lbl">Modalidad</div></div>
+        <div class="stat-card"><div class="stat-val">Tiempo</div><div class="stat-lbl">Valoración objetiva</div></div>
+        <div class="stat-card"><div class="stat-val">1 cambio</div><div class="stat-lbl">De carril en el recorrido</div></div>
+      </div>
+
+      <div class="mod open" id="mr1">
+        <div class="mod-head" onclick="toggleMod('mr1')">
+          <div class="mod-icon" style="background:#deeef9;color:#0d2f50;">D</div>
+          <div class="mod-meta"><div class="mod-title">Descripción del ejercicio</div><div class="mod-sub">Secuencia completa en 100 metros</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="paso"><div class="paso-n">1</div><p>Arrancar en reversa desde el punto de inicio, acelerando para lograr suficiente velocidad.</p></div>
+          <div class="paso"><div class="paso-n">2</div><p>Aproximadamente a mitad del recorrido (50 m), ejecutar un cambio de carril en reversa.</p></div>
+          <div class="paso"><div class="paso-n">3</div><p>Continuar en reversa en el nuevo carril.</p></div>
+          <div class="paso"><div class="paso-n">4</div><p>Detener el vehículo dentro del espacio de estacionamiento delimitado al final del recorrido.</p></div>
+          <div class="alert-green" style="margin-top:12px;">
+            <p><strong>Valoración:</strong> Menor tiempo para completar el recorrido completo (con el cambio de carril y la detención en el espacio delimitado) da mejor puntuación.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod open" id="mr2">
+        <div class="mod-head" onclick="toggleMod('mr2')">
+          <div class="mod-icon" style="background:#fde8e6;color:#7b1a11;">!</div>
+          <div class="mod-meta"><div class="mod-title">Comportamiento del vehículo en reversa</div><div class="mod-sub">Por qué es difícil a alta velocidad</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <p>A más velocidad en reversa, el vehículo se comporta de manera extraña: es inestable en la dirección y el freno actúa de manera deficiente. Las ruedas delanteras se bloquean con facilidad si se frena fuerte, eliminando la capacidad de dirección.</p>
+          </div>
+          <div class="alert-amber">
+            <p><strong>Técnica de volante en reversa:</strong> El volante debe tomarse muy firme, muchas veces con una sola mano. No se recomienda soltarlo ya que la dirección se desestabiliza en el acto al circular en reversa a velocidad.</p>
+          </div>
+          <div class="alert-red">
+            <p><strong>Frenado en reversa:</strong> Las ruedas delanteras se bloquean fácilmente al frenar fuerte en reversa, eliminando toda capacidad de dirección. La detención debe ser progresiva y anticipada.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(5)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(7)">Nivel Avanzado →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S7: FRENADO SIN ABS -->
+  <div class="section" id="s7">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Nivel Avanzado · Ejercicio 6</div>
+      <div class="cover-title">Frenado <span>sin ABS</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Alta dificultad — requiere práctica</div>
+      <div class="section-title">Modulación manual del umbral de bloqueo</div>
+      <div class="section-desc">Mucho más difícil de controlar que el frenado con ABS. La habilidad para evitar el bloqueo de ruedas es fundamental para un frenado efectivo que a la vez permita direccionar el vehículo.</div>
+
+      <div class="mod open" id="mabs1">
+        <div class="mod-head" onclick="toggleMod('mabs1')">
+          <div class="mod-icon" style="background:#fde8e6;color:#7b1a11;">T</div>
+          <div class="mod-meta"><div class="mod-title">Técnica y mecánica del ejercicio</div><div class="mod-sub">Regulación manual de la presión de freno</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <p>La presión de freno debe ser regulada con habilidad para mantener la máxima fuerza de frenado justo antes del punto de bloqueo.</p>
+          </div>
+          <div class="paso"><div class="paso-n">1</div><p>Aplicar presión máxima sobre el pedal de freno.</p></div>
+          <div class="paso"><div class="paso-n">2</div><p>Si las ruedas se bloquean, liberar bruscamente la presión de freno para desbloquearlas.</p></div>
+          <div class="paso"><div class="paso-n">3</div><p>Volver a aplicar freno de forma inmediata. La operación debe ser rápida y repetida (técnica de bombeo).</p></div>
+          <div class="paso"><div class="paso-n">4</div><p>El objetivo es encontrar y mantenerse en el umbral justo antes del bloqueo, donde la fuerza de frenado es máxima.</p></div>
+        </div>
+      </div>
+
+      <div class="mod open" id="mabs2">
+        <div class="mod-head" onclick="toggleMod('mabs2')">
+          <div class="mod-icon" style="background:#fde8e6;color:#7b1a11;">C</div>
+          <div class="mod-meta"><div class="mod-title">Consecuencias del bloqueo de ruedas</div><div class="mod-sub">Pérdida de dirección y reducción de frenado</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="grid-2">
+            <div class="blk" style="border-top:3px solid var(--red2);">
+              <div class="blk-title">Ruedas delanteras bloqueadas</div>
+              <p>La capacidad de frenado se reduce a la mitad y la capacidad de dirección es nula. El auto puede girar sin control del conductor.</p>
+            </div>
+            <div class="blk" style="border-top:3px solid #e8a020;">
+              <div class="blk-title">En piso mojado</div>
+              <p>La adherencia en mojado ya es considerablemente menor que en seco. Con ruedas bloqueadas, se reduce sustancialmente hasta valores muy bajos.</p>
+            </div>
+          </div>
+          <div class="alert-red">
+            <p><strong>Prioridad de este ejercicio:</strong> Requiere práctica especialmente en mojado. Es el ejercicio de mayor dificultad del programa y el que más beneficia a los conductores habituados a vehículos con ABS.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(6)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(8)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S8: CIRCUITO -->
+  <div class="section" id="s8">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Nivel Avanzado · Ejercicio 7</div>
+      <div class="cover-title"><span>Circuito</span> completo<br>seco y mojado</div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Integración de maniobras</div>
+      <div class="section-title">Todos los ejercicios de manera consecutiva</div>
+      <div class="section-desc">El circuito integrado combina todas las maniobras aprendidas en una sola pasada cronometrada. Es la evaluación más completa del nivel de cada conductor.</div>
+
+      <div class="mod open" id="mc1">
+        <div class="mod-head" onclick="toggleMod('mc1')">
+          <div class="mod-icon" style="background:#dff2e8;color:#0f4224;">C</div>
+          <div class="mod-meta"><div class="mod-title">Descripción del circuito</div><div class="mod-sub">Calificación por tiempo y precisión</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <p>Se diseña un circuito que incluye todos los ejercicios del nivel inicial de manera consecutiva: frenado, slalom, maniobra de esquive, skid pad y retroceso. El conductor debe completarlo en el menor tiempo posible sin errores.</p>
+          </div>
+          <div class="grid-2">
+            <div class="blk">
+              <div class="blk-title">Valoración objetiva</div>
+              <p>Tiempo total de vuelta al circuito. Se penaliza por conos derribados o salidas de carril según criterio del instructor.</p>
+            </div>
+            <div class="blk">
+              <div class="blk-title">Valoración subjetiva</div>
+              <p>Precisión de ejecución en cada sector, nivel de tensión observable, fluidez de transición entre maniobras.</p>
+            </div>
+          </div>
+          <div class="alert-blue">
+            <p><strong>Instructor a bordo:</strong> Se recomienda que el instructor acompañe al conductor dentro del vehículo durante el circuito para evaluar y corregir en tiempo real, aprovechando cada repetición al máximo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="mc2">
+        <div class="mod-head" onclick="toggleMod('mc2')">
+          <div class="mod-icon" style="background:#dff2e8;color:#0f4224;">M</div>
+          <div class="mod-meta"><div class="mod-title">Variante mojado</div><div class="mod-sub">Riego del circuito para simular lluvia</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <p>Con el circuito regado, todas las referencias de velocidad y distancia del conductor se modifican. El objetivo es que el alumno ajuste su estilo de manejo a las condiciones y no aplique las mismas velocidades que en seco.</p>
+          </div>
+          <div class="alert-amber">
+            <p><strong>Agua para riego:</strong> El predio debe contar con provisión de agua para poder mojar el asfalto en las secciones de interés. El riego parcial (por ejemplo, solo el sector de frenado) permite comparaciones específicas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(7)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(9)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S9: ESQUIVE ASFALTO/TIERRA -->
+  <div class="section" id="s9">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Nivel Avanzado · Ejercicio 8</div>
+      <div class="cover-title">Esquive <span>asfalto / tierra</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Simulación de banquina</div>
+      <div class="section-title">Recuperación de control al salir del asfalto</div>
+      <div class="section-desc">Esta maniobra simula la situación real de entrar a alta velocidad en la banquina y poder volver a la calzada con control. Una de las situaciones más frecuentes en accidentes de ruta.</div>
+
+      <div class="mod open" id="met1">
+        <div class="mod-head" onclick="toggleMod('met1')">
+          <div class="mod-icon" style="background:#fef3d0;color:#7a4a05;">D</div>
+          <div class="mod-meta"><div class="mod-title">Descripción y técnica</div><div class="mod-sub">Movimientos suaves en tierra, decisivos al retornar</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="paso"><div class="paso-n">1</div><p>Ingresar a velocidad considerable al sector de tierra o banquina simulada.</p></div>
+          <div class="paso"><div class="paso-n">2</div><p>Una vez en tierra, los movimientos de volante y la presión en el freno deben ser muy suaves. Evitar toda reacción brusca.</p></div>
+          <div class="paso"><div class="paso-n">3</div><p>Recuperar la trayectoria gradualmente y retornar al asfalto de forma controlada.</p></div>
+          <div class="paso"><div class="paso-n">4</div><p>Al volver al asfalto, la adherencia aumenta repentinamente — anticipar el cambio y no sobre-reaccionar.</p></div>
+          <div class="alert-amber" style="margin-top:12px;">
+            <p><strong>Clave de la maniobra:</strong> La tentación de girar bruscamente o frenar a fondo al entrar en tierra es instintiva y peligrosa. La técnica correcta es exactamente la contraria: suavidad total en todos los controles.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod open" id="met2">
+        <div class="mod-head" onclick="toggleMod('met2')">
+          <div class="mod-icon" style="background:#fde8e6;color:#7b1a11;">!</div>
+          <div class="mod-meta"><div class="mod-title">Vehículos recomendados y condiciones del terreno</div><div class="mod-sub">Selección crítica para esta maniobra</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="alert-red">
+            <p><strong>No recomendados:</strong> Pick-ups, SUV y vehículos compactos. Su centro de gravedad alto los hace propensos al vuelco en esta maniobra.</p>
+          </div>
+          <div class="alert-green">
+            <p><strong>Recomendados:</strong> Sedanes del segmento C — anchos y bajos. Ejemplos: Ford Focus, Toyota Corolla, Renault Megane, Chevrolet Cruze, VW Vento, VW Bora. Son los más seguros por su bajo centro de gravedad.</p>
+          </div>
+          <div class="alert-amber">
+            <p><strong>Condición del terreno:</strong> Se recomienda espacio libre, tierra en buen estado, sin pozos ni canaletas. Inspeccionar el sector de tierra antes de cada sesión.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(8)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(10)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S10: FRENADO CON ESQUIVE -->
+  <div class="section" id="s10">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Nivel Avanzado · Ejercicio 9</div>
+      <div class="cover-title">Frenado con <span>esquive</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Maniobras combinadas</div>
+      <div class="section-title">La suma es menos que las partes</div>
+      <div class="section-desc">El objetivo de combinar frenado y esquive es que el conductor comprenda que hacer ambas cosas al mismo tiempo reduce la capacidad de cada una por separado. Una lección que solo se aprende en pista.</div>
+
+      <div class="mod open" id="mfe1">
+        <div class="mod-head" onclick="toggleMod('mfe1')">
+          <div class="mod-icon" style="background:#fde8e6;color:#7b1a11;">D</div>
+          <div class="mod-meta"><div class="mod-title">Descripción del ejercicio</div><div class="mod-sub">En velocidad considerable, seco y mojado</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="paso"><div class="paso-n">1</div><p>Circular a velocidad considerable en línea recta.</p></div>
+          <div class="paso"><div class="paso-n">2</div><p>Iniciar un frenado fuerte ante un objeto o referencia.</p></div>
+          <div class="paso"><div class="paso-n">3</div><p>Sin detener completamente, ejecutar el esquive lateral del objeto.</p></div>
+          <div class="paso"><div class="paso-n">4</div><p>Estabilizar el vehículo tras la maniobra combinada.</p></div>
+          <div class="blk" style="margin-top:12px;">
+            <div class="blk-title">Se realiza en seco y en mojado</div>
+            <p>La diferencia de comportamiento entre ambas superficies refuerza la comprensión del límite de adherencia disponible y la importancia de la anticipación.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod open" id="mfe2">
+        <div class="mod-head" onclick="toggleMod('mfe2')">
+          <div class="mod-icon" style="background:#eae8fb;color:#3c2f9a;">K</div>
+          <div class="mod-meta"><div class="mod-title">El concepto del círculo de Kamm aplicado</div><div class="mod-sub">Por qué frenar y girar al mismo tiempo reduce ambas capacidades</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <p>Para frenaje puro hay más capacidad que para frenaje combinado con esquive. Para esquive puro también. Al combinar ambas maniobras, se debe sacrificar algo de freno y algo de esquive para ejecutarlas con éxito.</p>
+          </div>
+          <div class="grid-2">
+            <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--green2);border-radius:6px;padding:14px;">
+              <div style="font-size:11px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">Solo frenar</div>
+              <p style="font-size:13px;color:var(--text);line-height:1.5;">100% de la adherencia disponible para detener el vehículo. Máxima distancia de frenado.</p>
+            </div>
+            <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--green2);border-radius:6px;padding:14px;">
+              <div style="font-size:11px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">Solo esquivar</div>
+              <p style="font-size:13px;color:var(--text);line-height:1.5;">100% de la adherencia disponible para la maniobra lateral. Máxima capacidad de dirección.</p>
+            </div>
+            <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid #e8a020;border-radius:6px;padding:14px;grid-column:1/-1;">
+              <div style="font-size:11px;font-weight:600;color:#7a4a05;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">Frenar + esquivar simultáneo</div>
+              <p style="font-size:13px;color:var(--text);line-height:1.5;">Cada una obtiene menos del 100%. Se frena menos de lo posible Y se gira menos de lo posible. El conductor debe aprender a distribuir la adherencia disponible de forma consciente entre ambas necesidades.</p>
+            </div>
+          </div>
+          <div class="alert-blue">
+            <p><strong>Aprendizaje clave:</strong> Este ejercicio no puede aprenderse solo con la teoría del círculo de Kamm. Solo la experiencia física de ejecutar la maniobra combinada múltiples veces instala en el conductor la comprensión real del compromiso entre frenar y girar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(9)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(11)">Logística →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S11: EL PREDIO -->
+  <div class="section" id="s11">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Logística</div>
+      <div class="cover-title">El <span>predio</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Infraestructura mínima requerida</div>
+      <div class="section-title">Condiciones del espacio de entrenamiento</div>
+      <div class="section-desc">El predio determina qué ejercicios pueden realizarse y con qué nivel de exigencia. Un predio bien equipado multiplica el valor de cada jornada de entrenamiento.</div>
+
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-val">200×100</div><div class="stat-lbl">Metros mínimos</div></div>
+        <div class="stat-card"><div class="stat-val">Asfalto</div><div class="stat-lbl">Superficie principal</div></div>
+        <div class="stat-card"><div class="stat-val">+ Tierra</div><div class="stat-lbl">Zona óptima adicional</div></div>
+        <div class="stat-card"><div class="stat-val">Gomería</div><div class="stat-lbl">Servicio on-site</div></div>
+      </div>
+
+      <div class="mod open" id="mp1">
+        <div class="mod-head" onclick="toggleMod('mp1')">
+          <div class="mod-icon" style="background:#deeef9;color:#0d2f50;">R</div>
+          <div class="mod-meta"><div class="mod-title">Requisitos mínimos</div><div class="mod-sub">Superficie, dimensiones y servicios básicos</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <ul class="blk"><div class="blk-title">Superficie y dimensiones</div>
+            <ul>
+              <li>Mínimo 200 × 100 metros de asfalto plano para poder disponer los circuitos de maniobras</li>
+              <li>Libre de obstáculos fijos en el área de operación</li>
+              <li>Servicios sanitarios disponibles en el predio</li>
+            </ul>
+          </ul>
+          <ul class="blk"><div class="blk-title">Servicios de mantenimiento</div>
+            <ul>
+              <li>Gomería con capacidad de cambio de neumáticos en el lugar</li>
+              <li>Taller de mantenimiento básico: fluidos (aceite, refrigerante, líquido de frenos) y pastillas de freno</li>
+            </ul>
+          </ul>
+          <div class="alert-amber">
+            <p><strong>Consumo estimado:</strong> Cada vehículo consumirá al menos 2 neumáticos por día dependiendo de la intensidad del curso. Planificar el stock de neumáticos y pastillas antes de cada jornada.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="mp2">
+        <div class="mod-head" onclick="toggleMod('mp2')">
+          <div class="mod-icon" style="background:#dff2e8;color:#0f4224;">O</div>
+          <div class="mod-meta"><div class="mod-title">Condiciones óptimas</div><div class="mod-sub">Lo que potencia el programa</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="grid-2">
+            <div class="blk">
+              <div class="blk-title">Zona de tierra</div>
+              <p>Para los ejercicios de esquive asfalto/tierra del nivel avanzado. Debe estar en buen estado, sin pozos ni canaletas. Con espacio libre alrededor.</p>
+            </div>
+            <div class="blk">
+              <div class="blk-title">Sistema de riego</div>
+              <p>Agua disponible para mojar sectores del asfalto y simular condiciones de lluvia. Permite realizar todos los ejercicios en condición mojada sin depender del clima.</p>
+            </div>
+          </div>
+          <div class="alert-green">
+            <p><strong>Referencia de pista existente:</strong> La pista de prueba de Oreste Berta en Alta Gracia, Córdoba, cuenta con dos círculos de skid pad, una recta de 500 metros, distintas rugosidades de asfalto, circuito de tierra y off-road, garajes e instalaciones. Es una referencia del tipo de infraestructura ideal para este programa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(10)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(12)">Estructura del curso →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S12: ESTRUCTURA DEL CURSO -->
+  <div class="section" id="s12">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Logística</div>
+      <div class="cover-title">Estructura <span>del curso</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Planificación y frecuencia</div>
+      <div class="section-title">Organización mensual del entrenamiento</div>
+      <div class="section-desc">El aprendizaje de la conducción táctica requiere repetición periódica. Una sola jornada no es suficiente: el objetivo es la incorporación progresiva y duradera de las habilidades.</div>
+
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-val">1 h</div><div class="stat-lbl">Nivel Inicial por jornada</div></div>
+        <div class="stat-card"><div class="stat-val">1 h</div><div class="stat-lbl">Nivel Avanzado por jornada</div></div>
+        <div class="stat-card"><div class="stat-val">Mensual</div><div class="stat-lbl">Frecuencia recomendada</div></div>
+        <div class="stat-card"><div class="stat-val">2 niveles</div><div class="stat-lbl">Progresión obligatoria</div></div>
+      </div>
+
+      <div class="mod open" id="mcu1">
+        <div class="mod-head" onclick="toggleMod('mcu1')">
+          <div class="mod-icon" style="background:#deeef9;color:#0d2f50;">E</div>
+          <div class="mod-meta"><div class="mod-title">Estructura de la jornada</div><div class="mod-sub">Distribución temporal de los ejercicios</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <table class="tabla">
+            <thead><tr><th>Bloque</th><th>Contenido</th><th>Duración</th><th>Condición</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge bd-blue">Inicial</span></td><td>Frenado · Slalom · Esquive · Skid Pad · Retroceso</td><td>~1 hora</td><td>Completar antes de avanzar</td></tr>
+              <tr><td><span class="badge bd-red">Avanzado</span></td><td>Frenado sin ABS · Circuito · Asfalto/Tierra · Frenado+Esquive</td><td>~1 hora</td><td>Requiere nivel inicial aprobado</td></tr>
+            </tbody>
+          </table>
+          <div class="alert-blue">
+            <p><strong>Frecuencia mensual:</strong> Tanto el nivel inicial como el avanzado deberían tener una duración aproximada de 1 hora cada uno, con frecuencia mensual. La regularidad es lo que convierte el ejercicio puntual en habilidad duradera.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod" id="mcu2">
+        <div class="mod-head" onclick="toggleMod('mcu2')">
+          <div class="mod-icon" style="background:#fef3d0;color:#7a4a05;">P</div>
+          <div class="mod-meta"><div class="mod-title">Principio pedagógico del programa</div><div class="mod-sub">Aprendizaje práctico y naturalmente adquirido</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <p>El programa está diseñado para que el aprendizaje sea práctico y naturalmente adquirido. La teoría sin pista es incompleta. La repetición periódica en condiciones controladas es lo que instala las respuestas automáticas que se necesitan en situaciones reales de emergencia.</p>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Progresión del conductor</div>
+            <p>El conductor aumentará su confianza en la conducción tanto como su técnica. Ambas dimensiones — técnica y confianza — se retroalimentan. La confianza sin técnica es peligrosa. La técnica sin confianza no se aplica bajo presión.</p>
+          </div>
+          <div class="alert-green">
+            <p><strong>Objetivo final:</strong> Que cada conductor de la fuerza pueda responder correctamente ante una situación de emergencia vial de forma automática, sin necesidad de pensar los pasos — porque los tiene incorporados en el cuerpo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(11)">← Anterior</button>
+        <button class="btn-nav" onclick="goTo(0)">Volver al inicio</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const TOTAL = 13;
+let current = 0;
+
+function goTo(n) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('s' + n).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach((el, i) => el.classList.toggle('active', i === n));
+  current = n;
+  updateDots();
+  window.scrollTo(0, 0);
+}
+
+function toggleMod(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function buildDots() {
+  const c = document.getElementById('progressDots');
+  let html = '';
+  for (let i = 0; i < TOTAL; i++) {
+    html += `<div class="pdot${i===0?' active':''}" id="pd${i}" onclick="goTo(${i})"></div>`;
+  }
+  c.innerHTML = html;
+}
+
+function updateDots() {
+  document.querySelectorAll('.pdot').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+buildDots();
+</script>
+</body>
+</html>
