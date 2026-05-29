@@ -696,8 +696,8 @@ body {
   #sidebar { display: none !important; }
   #main { margin-left: 0 !important; }
   .section { display: none !important; }
-  #s11 { display: block !important; }
-  #s11 .cover { display: block !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #s12 { display: block !important; }
+  #s12 .cover { display: block !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .nav-btns, .print-btn, #printBtn { display: none !important; }
   .eval-obs {
     width: 100% !important;
@@ -813,7 +813,13 @@ body {
       <div class="nav-num">★</div>
       <div class="nav-label">Reglas de oro</div>
     </div>
+
+    <div class="nav-section-label">Módulo IV — Técnica avanzada</div>
     <div class="nav-item" onclick="goTo(11)">
+      <div class="nav-num">11</div>
+      <div class="nav-label">Contravolante y tracción</div>
+    </div>
+    <div class="nav-item" onclick="goTo(12)">
       <div class="nav-num">✓</div>
       <div class="nav-label">Planilla de evaluación</div>
     </div>
@@ -844,7 +850,7 @@ body {
       <div class="cover-meta">
         <div class="cover-meta-item">
           <div class="cover-meta-label">Módulos</div>
-          <div class="cover-meta-val">11 unidades</div>
+          <div class="cover-meta-val">12 unidades</div>
         </div>
         <div class="cover-meta-item">
           <div class="cover-meta-label">Duración estimada</div>
@@ -1649,13 +1655,117 @@ body {
 
       <div class="nav-btns">
         <button class="btn-nav" onclick="goTo(9)">← Anterior</button>
-        <button class="btn-nav primary" onclick="goTo(11)">Planilla de evaluación →</button>
+        <button class="btn-nav primary" onclick="goTo(11)">Contravolante y tracción →</button>
       </div>
     </div>
   </div>
 
-  <!-- SECTION 11: PLANILLA -->
+  <!-- SECTION 11: CONTRAVOLANTE -->
   <div class="section" id="s11">
+    <div class="cover" style="padding:40px 60px 32px;">
+      <div class="cover-badge">Módulo IV — Técnica avanzada</div>
+      <div class="cover-title">Contravolante y<br><span>conducción según tracción</span></div>
+    </div>
+    <div class="content-area">
+      <div class="section-eyebrow">Volante, subviraje y sobreviraje</div>
+      <div class="section-title">Cómo responder cuando el auto no sigue la trayectoria</div>
+      <div class="section-desc">El contravolante no es una maniobra espectacular — es la corrección natural cuando el auto sobrevira. Entender por qué ocurre y cómo corregirlo es parte esencial de la conducción táctica.</div>
+
+      <div class="mod open" id="mcv1">
+        <div class="mod-head" onclick="toggleMod('mcv1')">
+          <div class="mod-icon" style="background:#deeef9;color:#0d2f50;">R</div>
+          <div class="mod-meta"><div class="mod-title">Principio fundamental del volante</div><div class="mod-sub">La regla que no cambia nunca</div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <p><strong style="font-weight:600;">Las ruedas delanteras deben apuntar siempre hacia donde queremos que vaya el auto.</strong> Sin importar si el vehículo está sobrevirando o subvirando, esta regla no cambia. Es el punto de partida de toda corrección.</p>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Truco — empujar en vez de tirar</div>
+            <p>En una curva a izquierda, en vez de tirar el volante hacia abajo con la mano izquierda, intentar <strong style="font-weight:600;">empujarlo con la mano derecha por arriba</strong>. Y al revés en curvas a derecha. La diferencia de sensibilidad es notable: se siente mucho mejor lo que ocurre entre los neumáticos y el asfalto. El volante es la principal fuente de información del conductor.</p>
+          </div>
+          <div class="alert-amber">
+            <p><strong>Sistemas electrónicos:</strong> El ESP y el control de tracción pueden falsear el comportamiento real del auto y la información que llega al conductor. Tenerlo en cuenta al interpretar las reacciones del vehículo durante el entrenamiento.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod open" id="mcv2">
+        <div class="mod-head" onclick="toggleMod('mcv2')">
+          <div class="mod-icon" style="background:#fef3d0;color:#7a4a05;">S</div>
+          <div class="mod-meta"><div class="mod-title">Subviraje</div><div class="mod-sub"><span class="badge bd-blue">Tracción delantera</span><span class="badge bd-gray">También en trasera</span></div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <div class="blk-title">Qué es</div>
+            <p>El auto gira <strong style="font-weight:600;">menos</strong> de lo que el conductor indica con el volante. Las ruedas delanteras pierden adherencia y el auto tiende a irse de frente, abriendo la curva o siguiendo recto.</p>
+          </div>
+          <div class="grid-2">
+            <div class="blk">
+              <div class="blk-title">Por qué ocurre</div>
+              <p>Exceso de velocidad de entrada + peso del motor delante. La inercia tira el auto hacia afuera aunque las ruedas estén giradas.</p>
+            </div>
+            <div class="blk">
+              <div class="blk-title">También en trasera</div>
+              <p>Un auto de propulsión trasera con buen agarre atrás puede subirar: al girar y acelerar, las ruedas traseras empujan el auto de frente.</p>
+            </div>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Corrección</div>
+            <div class="paso"><div class="paso-n">1</div><p>Levantar el pie del acelerador suavemente.</p></div>
+            <div class="paso"><div class="paso-n">2</div><p>Reducir el ángulo de giro del volante — contra-intuitivo: no girar más, sino menos.</p></div>
+            <div class="paso"><div class="paso-n">3</div><p>Al levantar, la carga se transfiere al eje delantero, mejorando la adherencia y frenando el auto por arrastre de morro.</p></div>
+          </div>
+          <div class="alert-blue">
+            <p><strong>Comportamiento seguro por diseño:</strong> El 99,9% de los autos de calle están regulados para subirar porque es el comportamiento más intuitivo y fácil de corregir para el conductor promedio.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod open" id="mcv3">
+        <div class="mod-head" onclick="toggleMod('mcv3')">
+          <div class="mod-icon" style="background:#fde8e6;color:#7b1a11;">C</div>
+          <div class="mod-meta"><div class="mod-title">Sobreviraje y contravolante</div><div class="mod-sub"><span class="badge bd-red">Propulsión trasera</span><span class="badge bd-gray">Más delicado</span></div></div>
+          <div class="mod-chevron">▾</div>
+        </div>
+        <div class="mod-body">
+          <div class="blk">
+            <div class="blk-title">Qué es</div>
+            <p>El auto gira <strong style="font-weight:600;">más</strong> de lo que el conductor indica. El tren trasero desliza hacia afuera de la curva. El auto puede ir con las ruedas rectas mientras derrapa de atrás — eso es el deslizamiento controlado.</p>
+          </div>
+          <div class="grid-2">
+            <div class="blk">
+              <div class="blk-title">Por inercia</div>
+              <p>Peso en el eje trasero, o levantar el acelerador bruscamente en curva: se alivia el tren trasero y el auto sobrevira.</p>
+            </div>
+            <div class="blk">
+              <div class="blk-title">Por exceso de potencia</div>
+              <p>Acelerar a fondo en curva supera la adherencia trasera y provoca el derrape, especialmente en propulsión trasera sin control de estabilidad.</p>
+            </div>
+          </div>
+          <div class="blk">
+            <div class="blk-title">Corrección — contravolante</div>
+            <div class="paso"><div class="paso-n">1</div><p>Girar el volante en la dirección hacia donde se va la cola. Si la cola se va a la derecha, girar a la derecha.</p></div>
+            <div class="paso"><div class="paso-n">2</div><p>Las ruedas delanteras vuelven a apuntar hacia donde se quiere ir.</p></div>
+            <div class="paso"><div class="paso-n">3</div><p>Controlar el acelerador: ni soltar de golpe ni pisar más. Regularlo para mantener o reducir el deslizamiento trasero.</p></div>
+          </div>
+          <div class="alert-red">
+            <p><strong>Deslizar vs. derrapar:</strong> Hay diferencia entre el deslizamiento suave controlado (eficaz, el piloto conduce más con el acelerador que con el volante) y el derrape violento con cola muy abierta, donde se produce pérdida de tiempo y control (salvo en autos preparados para tal fin). El subviraje siempre hace al auto más lento que el sobreviraje de deslizamiento controlado.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goTo(10)">← Anterior</button>
+        <button class="btn-nav primary" onclick="goTo(12)">Planilla de evaluación →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 12: PLANILLA -->
+  <div class="section" id="s12">
     <div class="cover" style="padding:40px 60px 32px;">
       <div class="cover-badge">Evaluación</div>
       <div class="cover-title">Planilla del <span>instructor</span></div>
@@ -1700,7 +1810,7 @@ body {
       </div>
 
       <div class="nav-btns">
-        <button class="btn-nav" onclick="goTo(10)">← Anterior</button>
+        <button class="btn-nav" onclick="goTo(11)">← Anterior</button>
         <button class="btn-nav" onclick="goTo(0)">Volver al inicio</button>
       </div>
     </div>
@@ -1709,7 +1819,7 @@ body {
 </main>
 
 <script>
-const TOTAL_SECTIONS = 12;
+const TOTAL_SECTIONS = 13;
 let current = 0;
 
 const evalItems = [
